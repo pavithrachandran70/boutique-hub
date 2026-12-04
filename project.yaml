@@ -136,3 +136,8 @@ budgets:
   per_feature_anthropic_usd: 15
 linear:
   team_id: 4d7ec692-ad55-4138-a986-119b25f08478
+knowledge:
+  enabled: true
+  sources:
+    - type: pdf
+      paths: [docs]
