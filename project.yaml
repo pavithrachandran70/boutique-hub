@@ -1,0 +1,138 @@
+# Written by `adlc setup`. Shared project config. Secrets belong in /home/pavc/Documents/Adlc-package/adlc-pipeline/.env.
+project: Boutique
+schema_version: 1
+ticket_store: linear
+code_host: github
+llm:
+  provider: anthropic
+  model_small: claude-haiku-4-5-20251001
+  model_mid: claude-sonnet-4-5-20250929
+  model_strongest: claude-sonnet-4-5-20250929
+  prices_usd_per_mtok:
+    claude-sonnet-4-5-20250929:
+      input: 3.0
+      output: 15.0
+      cache_read: 0.3
+      cache_creation: 3.75
+    claude-haiku-4-5-20251001:
+      input: 1.0
+      output: 5.0
+      cache_read: 0.1
+      cache_creation: 1.25
+cursor:
+  executor: cli
+  mode_default: auto
+  agent_bin: agent
+  model: grok-4.7-high
+repos:
+  boutique:
+    path_key: boutique
+    role: app
+    base: main
+    commands:
+      test: ''
+      lint: ''
+    url: https://github.com/akshatajadhav2712/boutique-currencyservice
+  shop-assistant-service:
+    path_key: shop-assistant-service
+    role: app
+    base: main
+    commands:
+      test: ''
+      lint: ''
+    url: https://github.com/akshatajadhav2712/boutique-shoppingassistantservice
+  recommendation-service:
+    path_key: recommendation-service
+    role: app
+    base: main
+    commands:
+      test: ''
+      lint: ''
+    url: https://github.com/akshatajadhav2712/boutique-recommendationservice
+  cart-service:
+    path_key: cart-service
+    role: app
+    base: main
+    commands:
+      test: ''
+      lint: ''
+    url: https://github.com/akshatajadhav2712/boutique-cartservice
+  ads-service:
+    path_key: ads-service
+    role: app
+    base: main
+    commands:
+      test: ''
+      lint: ''
+    url: https://github.com/akshatajadhav2712/boutique-adservice
+  catalog:
+    path_key: catalog
+    role: app
+    base: main
+    commands:
+      test: ''
+      lint: ''
+    url: https://github.com/akshatajadhav2712/boutique-productcatalogservice
+  email:
+    path_key: email
+    role: app
+    base: main
+    commands:
+      test: ''
+      lint: ''
+    url: https://github.com/akshatajadhav2712/boutique-emailservice
+  ship:
+    path_key: ship
+    role: app
+    base: main
+    commands:
+      test: ''
+      lint: ''
+    url: https://github.com/akshatajadhav2712/boutique-shippingservice
+  payment:
+    path_key: payment
+    role: app
+    base: main
+    commands:
+      test: ''
+      lint: ''
+    url: https://github.com/akshatajadhav2712/boutique-paymentservice
+  checkout:
+    path_key: checkout
+    role: app
+    base: main
+    commands:
+      test: ''
+      lint: ''
+    url: https://github.com/akshatajadhav2712/boutique-checkoutservice
+  ui:
+    path_key: ui
+    role: app
+    base: main
+    commands:
+      test: ''
+      lint: ''
+    url: https://github.com/akshatajadhav2712/boutique-frontend
+dependency_order:
+- boutique
+- shop-assistant-service
+- recommendation-service
+- cart-service
+- ads-service
+- catalog
+- email
+- ship
+- payment
+- checkout
+- ui
+policies:
+  plan_review: true
+  spec_review: hub_pr
+  feature_pr_agent_review: true
+  feature_pr_human_review: required
+  human_mode: true
+  lease_hours: 48
+budgets:
+  per_feature_anthropic_usd: 15
+linear:
+  team_id: 4d7ec692-ad55-4138-a986-119b25f08478
