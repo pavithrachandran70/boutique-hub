@@ -24,7 +24,7 @@ A two-repo feature that adds two fields to the shipping service's GetQuote contr
    - focus: Map the listed unit-test cases in ship and ui 1:1 to acceptance criteria. Include the boundary of exactly 10 versus 11 items.
 6. [x] **merge_pack (pack)** _(auto)_ — Loop feature_with_architecture: Deterministic merged_plan.md from ordered specs and story summaries.
 7. [x] **critic (consistency_check)** — Requirements, HLD, breakdown and stories across two repos must agree on field names, numbers and date formats.
-8. [ ] **architect_gate (review)** _(auto)_ — Human approval of specs and this plan before Dev.
+8. [x] **architect_gate (review)** _(auto)_ — Human approval of specs and this plan before Dev.
 9. [ ] **dev** _(auto)_ — Loop delivery.
 10. [ ] **pre_pr_qa** _(auto)_ — Loop delivery.
 11. [ ] **open_pr** _(auto)_ — Loop delivery.
