@@ -1,0 +1,28 @@
+I'll start by reading the story, the repo code context, and the relevant skills so the implementation stays scoped to PER-418 story 02-ui.
+The story is scoped to the cart and order confirmation UI. Next I’ll inspect the current handlers, RPC helpers, templates, and tests so the changes match the existing code.
+Go and `protoc` are missing from PATH. I’ll locate the installed toolchains next so proto regeneration and tests can run.
+Docker has a Go image, so I can regenerate the proto and run tests there. I’ll start the code changes and set up that toolchain.
+Handlers, RPC helpers, and templates are in place. Next I’ll update the tests and regenerate the protobuf files.
+I’ll download the pinned `protoc` on the host, then regenerate the Go protobufs inside the Docker Go image.
+Cart and order confirmation now show the shipping service’s estimated delivery window. The frontend only formats the dates `ship` returns.
+
+**What shoppers see**
+- Cart: `Estimated delivery: Mon, Dec 28 – Wed, Dec 30` under the shipping cost (AC-4).
+- Confirmation: the same line after the tracking number (AC-5).
+- Empty cart: no delivery line (AC-6).
+- Missing dates, bad dates, or a failed quote: the page still loads and the line is omitted (AC-7). A failed cart quote now returns HTTP 200 with a zero shipping cost and no free-shipping message.
+
+**Tests:** `go test ./...` passed, including the new AC-4/AC-5/AC-6/AC-7/AC-9 coverage. `go vet ./...` still reports the existing `Money` lock-copy warnings that were already on `main`; this change did not add new vet findings.
+
+No browser tools were available, so the pages were checked through the handler and template tests rather than a live browser.
+
+**Files changed**
+- `protos/demo.proto`
+- `genproto/demo.pb.go`
+- `rpc.go`
+- `handlers.go`
+- `handlers_test.go`
+- `templates/cart.html`
+- `templates/order.html`Those background searches only located the Go and `protoc` tools used during the PER-418 work. The story implementation itself is already finished.
+
+`go test ./...` passed. Cart and order confirmation now show the estimated delivery window, and the related files are updated.

@@ -10,7 +10,7 @@ involved_repos:
 depends_on: []
 owner: pavc
 lease_until: '2026-12-24T11:07:18.913967+00:00'
-revision: 36
+revision: 37
 hub_sha: null
 ticket_hash: 197374594acc9e8d
 jira_hash: 197374594acc9e8d
@@ -37,11 +37,11 @@ pending_merge_gate: null
 tokens_in: 340775
 tokens_out: 101656
 cost_anthropic_usd: 4.409955
-cursor_tokens_in: 52393
-cursor_tokens_out: 8803
-cursor_cache_read_tokens: 710656
+cursor_tokens_in: 174314
+cursor_tokens_out: 33870
+cursor_cache_read_tokens: 3000832
 cursor_cache_write_tokens: 0
-cost_cursor_usd: 0.512932
+cost_cursor_usd: 2.052264
 history:
 - node: triage
   note: repo graph picked ship, ui
@@ -125,6 +125,9 @@ history:
 - node: dev
   note: done 01-ship
   at: '2026-12-22T11:14:48.659471+00:00'
+- node: dev
+  note: done 02-ui
+  at: '2026-12-22T11:25:19.223610+00:00'
 ---
 
 # Feature state
