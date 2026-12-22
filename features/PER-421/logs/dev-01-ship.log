@@ -1,0 +1,14 @@
+I'll start by reading the story, code context, and the Medusa skills that apply to this implementation.
+This is the shipping gRPC service, not a Medusa app. Next I’ll locate `main.go`, `quote.go`, and the existing tests so the rate table can match current types.
+Current `GetQuote` still prices inline, and `quote.go` already has quote helpers. I’ll add the four named constants and a quote function there, then point `GetQuote` at it.
+Go isn’t on PATH, so I’ll format and run the suite with the local `golang:1.27.1` image.
+Shipping quotes now come from one rate table in `quote.go`, including the $14.99 large-order rate. `GetQuote` still uses the same request and response messages.
+
+**Behavior** (`CreateQuote`): first match wins — empty cart `$0.00`; USD subtotal `$75.00` or more is free; more than 10 items `$14.99`; otherwise `$8.99`. A missing or non-USD subtotal is treated as below the free threshold.
+
+**Files changed**
+- `quote.go` — four named constants and `CreateQuote` (AC-1, AC-2, AC-3, AC-4)
+- `main.go` — `GetQuote` sums item quantities and calls `CreateQuote`; no inline prices (AC-1, AC-2, AC-5)
+- `shippingservice_test.go` — seven new tests for the AC-6 cases; existing tests left as they were
+
+**Tests:** `go test .` passed (`ok github.com/GoogleCloudPlatform/microservices-demo/src/shippingservice`).The filesystem search for a local Go install finished and found none, so the shipping-service tests were run in the `golang:1.27.1` container instead. That suite passed, and the PER-421 quote-table change is in place.

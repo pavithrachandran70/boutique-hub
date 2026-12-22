@@ -15,3 +15,9 @@
 2026-12-22T13:58:45.247457+00:00 heartbeat architect_gate
 2026-12-22T13:58:45.248054+00:00 node start architect_gate
 2026-12-22T13:58:54.173204+00:00 node end architect_gate waiting=architect_review
+2026-12-22T14:02:11.741622+00:00 heartbeat dev
+2026-12-22T14:02:11.741829+00:00 node start dev
+2026-12-22T14:02:14.632674+00:00 dev cursor 01-ship attempt=1
+2026-12-22T14:07:07.627785+00:00 dev cursor 01-ship usage model=Grok 4.7 256K High in=63775 out=13139 cache_read=902016 cache_write=0 ms=280932 usd=0.657392
+2026-12-22T14:07:07.669059+00:00 warning: no test command configured for ship; verification skipped
+2026-12-22T14:07:07.687002+00:00 dev verify 01-ship PASS attempt=1
