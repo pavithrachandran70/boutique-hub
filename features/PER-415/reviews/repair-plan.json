@@ -1,0 +1,19 @@
+{
+  "comment_ids": [
+    "5014298437"
+  ],
+  "tier": "moderate",
+  "stories": [
+    "01-catalog",
+    "02-ui"
+  ],
+  "items": [
+    {
+      "comment_id": "5014298437",
+      "repo": "ui",
+      "path": "main.go",
+      "tier": "moderate"
+    }
+  ],
+  "failed_at": "dev"
+}

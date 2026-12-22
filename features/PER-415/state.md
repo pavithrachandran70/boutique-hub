@@ -1,15 +1,15 @@
 ---
 schema_version: 1
 key: PER-415
-status: developed
-current_node: dev
+status: escalated
+current_node: pr_review
 track: standard
 involved_repos:
 - ui
 depends_on: []
 owner: pavc
 lease_until: '2026-12-24T08:10:22.595685+00:00'
-revision: 109
+revision: 122
 hub_sha: null
 ticket_hash: 76115a03fe9bb399
 jira_hash: 76115a03fe9bb399
@@ -25,22 +25,24 @@ child_ticket_keys:
 - PER-417
 critic_iterations: 2
 dev_retries: 3
-pr_revision_rounds: 0
+pr_revision_rounds: 1
 gate_rounds: {}
 pr_ids:
   hub_plan: '1'
   hub_arch: '2'
   hub: '2'
-waiting_for: human_pr
+  catalog: '2'
+  ui: '10'
+waiting_for: feature_pr_human
 pending_merge_gate: null
-tokens_in: 635322
-tokens_out: 143482
-cost_anthropic_usd: 5.79641
-cursor_tokens_in: 92029
-cursor_tokens_out: 19289
-cursor_cache_read_tokens: 1697792
+tokens_in: 968912
+tokens_out: 178693
+cost_anthropic_usd: 7.714396
+cursor_tokens_in: 334546
+cursor_tokens_out: 45304
+cursor_cache_read_tokens: 3444992
 cursor_cache_write_tokens: 0
-cost_cursor_usd: 1.148688
+cost_cursor_usd: 2.663412
 history:
 - node: triage
   note: repo graph picked ui
@@ -224,6 +226,68 @@ history:
 - node: dev
   note: 'human_mode: code ready, PR deferred'
   at: '2026-12-22T08:41:11.670848+00:00'
+- node: dev
+  note: 'human_mode: resume opens PR'
+  at: '2026-12-22T08:51:47.680877+00:00'
+- node: pre_pr_qa
+  note: report written
+  at: '2026-12-22T08:51:47.729362+00:00'
+- node: open_pr
+  note: push catalog ok
+  at: '2026-12-22T08:52:05.383046+00:00'
+- node: open_pr
+  note: push ui ok
+  at: '2026-12-22T08:52:07.954676+00:00'
+- node: open_pr
+  note: PRs opened catalog:2, ui:10
+  at: '2026-12-22T08:52:07.954736+00:00'
+- node: pr_review
+  note: 'cross-repo check catalog: 4 contract(s) used by checkout, recommendation-service
+    outside this feature'
+  at: '2026-12-22T08:52:19.764465+00:00'
+- node: pr_review
+  note: diff loaded catalog chars=5496
+  at: '2026-12-22T08:52:22.840230+00:00'
+- node: pr_review
+  note: 'cross-repo check ui: no contract used by other repos is touched'
+  at: '2026-12-22T08:52:44.374653+00:00'
+- node: pr_review
+  note: diff loaded ui chars=21873
+  at: '2026-12-22T08:52:45.717622+00:00'
+- node: pr_review
+  note: 'inline review ui: 1 comment(s)'
+  at: '2026-12-22T08:52:58.808341+00:00'
+- node: pr_review
+  note: ui:issue:moderate:The diff replaces the existing `r.HandleFunc(baseUrl+"/product/{id}",
+    svc.produc
+  at: '2026-12-22T08:53:05.804621+00:00'
+- node: pr_review
+  note: auto-fix tier=moderate round=1
+  at: '2026-12-22T08:53:07.920032+00:00'
+- node: pr_review
+  note: "route moderate \u2192 loop pr_fix_moderate: designer \u2192 test_architect\
+    \ \u2192 dev \u2192 pre_pr_qa \u2192 pr_review"
+  at: '2026-12-22T08:53:08.773845+00:00'
+- node: designer
+  note: lld updated
+  at: '2026-12-22T08:54:38.320554+00:00'
+- node: test_architect
+  note: tests appended
+  at: '2026-12-22T08:56:06.798903+00:00'
+- node: dev
+  note: starting
+  at: '2026-12-22T08:56:06.809521+00:00'
+- node: dev
+  note: 'not checked before PR, commands empty in project.yaml: repos.ui.commands.test,
+    repos.ui.commands.lint'
+  at: '2026-12-22T08:56:06.809576+00:00'
+- node: dev
+  note: 'failed 01-catalog: agent made no code changes (agent status=ok: no error)'
+  at: '2026-12-22T09:16:23.633939+00:00'
+- node: pr_review
+  note: "fix failed at dev (dev_failure) \u2192 feature_pr_human (retry: adlc review\
+    \ fix)"
+  at: '2026-12-22T09:16:23.656530+00:00'
 ---
 
 # Feature state

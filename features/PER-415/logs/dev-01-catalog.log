@@ -3,3 +3,60 @@ The story is a Go catalog contract change, so I’m reading the proto, SearchPro
 The proto and `SearchProducts` already match the contract. I’ll tag the implementing code and add the four catalog-side tests the story requires.
 The proto already matched the story block, so I’m reverting the extra AC-1 comment and keeping that tag on the Go implementation instead.
 RetriableError: Connection stalled repeatedly
+I'll start by reading the story, code context, and the current catalog routing so I can restore `/product/{id}` and add `/search` beside it.
+The story is catalog-only, but the review comment is about a missing `/product/{id}` route. I’ll inspect the repo, proto, and current tests to see what actually needs changing.
+The catalog story looks already landed, and the review comment points at the UI router. I’ll confirm both PRs and whether `/product/{id}` is actually missing.
+The review comment is on the UI PR, while this session is the catalog story. I’ll run the catalog tests and confirm the story work is already in place.
+Story **01-catalog** is already in place on `feat/PER-415`. This pass made no catalog file changes.
+
+`SearchProductsRequest` in `protos/demo.proto` already has `query = 1` and `category = 2`, with the exact-match / empty-means-no-filter comment. `SearchProducts` already keeps query matching case-insensitive and applies the category filter only when `category` is non-empty. The four contract tests are present:
+
+- `TestAC2_QueryOnlyReturnsSameProducts`
+- `TestAC3_QueryAndCategoryReturnsExactMatches`
+- `TestAC4_EmptyCategoryAppliesNoFilter`
+- `TestAC5_QueryMatchIsCaseInsensitive`
+
+`go test ./...` (via `golang:1.27.1`) passed.
+
+Forge comment **5014298437** is on the UI PR, not this catalog repo. In the sibling `ui` worktree, `main.go` currently registers `/search` in place of `/product/{id}`, so product cards 404. Restoring that route is Story 02-ui work; this catalog story leaves UI files unchanged.
+
+**Files changed:** none.Catalog tests finished successfully: `go test ./...` passed in the `golang:1.27.1` container.
+
+Story 01-catalog is already on `feat/PER-415`, and this pass did not change any catalog files. The `/product/{id}` review comment is on the UI PR; that route is still missing in the sibling `ui` worktree.
+I'll start by reading the story, code context, and the current route registration so we can restore `/product/{id}` and add `/search` beside it.
+The story is catalog-only; the forge comment is about a UI route. I’ll inspect the catalog proto, `SearchProducts`, and tests next, and check whether this worktree actually contains that UI registration.
+Catalog already implements the story. I’ll run the repo tests next, and I’m leaving the UI `/product/{id}` route to Story 02-ui because this workspace cannot change that repo.
+Story **01-catalog** is already implemented on `feat/PER-415`. This pass made no catalog file changes.
+
+`SearchProductsRequest` in `protos/demo.proto` already has `query = 1` and `category = 2`, with the exact-match / empty-means-no-filter comment. `SearchProducts` already matches query case-insensitively and applies the category filter only when `category` is non-empty. The four contract tests are in place:
+
+- `TestAC2_QueryOnlyReturnsSameProducts`
+- `TestAC3_QueryAndCategoryReturnsExactMatches`
+- `TestAC4_EmptyCategoryAppliesNoFilter`
+- `TestAC5_QueryMatchIsCaseInsensitive`
+
+`go test ./...` passed in `golang:1.27.1`.
+
+Forge comment **5014298437** is on the UI PR (`main.go`), not this catalog repo. In the sibling `ui` worktree, `/search` is registered and `/product/{id}` is missing, so product cards 404. Restoring that route is Story 02-ui work; this catalog story leaves UI files unchanged.
+
+**Files changed:** none.
+I'll start by reading the story, code context, and current catalog routing so the `/product/{id}` route can be restored alongside `/search`.
+The story is catalog-only; I’ll inspect the proto, `SearchProducts`, and tests next, then see whether the forge comment about `/product/{id}` belongs in this repo.
+The catalog work already looks landed. I’ll confirm the proto comment and tests, then inspect the UI route comment that forge routed here.
+The forge comment is on the UI PR, and story 01-catalog leaves UI routes to story 02. I’ll run the catalog tests and leave that route fix to the UI repo.
+Go isn’t on `PATH`; I’ll locate the toolchain and rerun the catalog tests.
+Story 01-catalog is already in place on `feat/PER-415`. This pass made no catalog code changes.
+
+**Contract (AC-1).** `protos/demo.proto` already has `SearchProductsRequest` with `query = 1` and `category = 2`. The comment matches the story: exact, case-sensitive category match; empty means no filter. Generated `genproto/demo.pb.go` already carries the same comment.
+
+**`SearchProducts` (AC-2–AC-5).** The server already keeps query matching case-insensitive on name and description. A non-empty `category` keeps products whose categories contain that exact string. An empty `category` skips the filter. Query-only callers still get the same products.
+
+**Tests.** These four cases are already in `product_catalog_test.go`:
+- `TestAC2_QueryOnlyReturnsSameProducts`
+- `TestAC3_QueryAndCategoryReturnsExactMatches`
+- `TestAC4_EmptyCategoryAppliesNoFilter`
+- `TestAC5_QueryMatchIsCaseInsensitive`
+
+`go test ./...` and `go vet ./...` passed in Docker (`golang:1.27.1`). The working tree is clean.
+
+**Forge comment 5014298437.** That review is on the UI PR (`boutique-frontend` #10), not catalog. In the sibling UI worktree, `main.go` currently registers `/search` and does not register `/product/{id}`. Story 01-catalog leaves UI route registration to story 02-ui, so this catalog pass did not change `ui/main.go`.The Go lookup failed because `go` is not installed on this machine’s `PATH`. Catalog tests still ran in Docker and passed, so story 01-catalog remains complete with a clean working tree.
