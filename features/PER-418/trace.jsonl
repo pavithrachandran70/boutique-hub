@@ -36,3 +36,6 @@
 {"v": 1, "at": "2026-12-22T10:56:20.982973+00:00", "event": "node_start", "run_id": null, "pid": 3825871, "node": "architect_gate", "activity": "review", "rerun": false, "status": "critic_passed"}
 {"v": 1, "at": "2026-12-22T10:56:31.605334+00:00", "event": "node_end", "run_id": null, "pid": 3825871, "node": "architect_gate", "ms": 10622, "status": "waiting_architect_review", "waiting_for": "architect_review"}
 {"v": 1, "at": "2026-12-22T10:56:31.606220+00:00", "event": "wait", "run_id": null, "pid": 3825871, "node": "architect_gate", "waiting_for": "architect_review", "status": "waiting_architect_review"}
+{"v": 1, "at": "2026-12-22T11:07:43.751479+00:00", "event": "node_start", "run_id": null, "pid": 4017954, "node": "dev", "rerun": false, "status": "approved"}
+{"v": 1, "at": "2026-12-22T11:14:48.575701+00:00", "event": "cursor_run", "run_id": null, "pid": 4017954, "node": "dev", "story": "01-ship", "repo": "ship", "attempt": 1, "fix_round": false, "ok": true, "status": "ok", "ms": 417639, "model": "Grok 4.7 256K High", "tokens_in": 52393, "tokens_out": 8803, "cache_read": 710656, "cache_creation": 0, "usd": 0.512932}
+{"v": 1, "at": "2026-12-22T11:14:48.612750+00:00", "event": "verify", "run_id": null, "pid": 4017954, "node": "dev", "story": "01-ship", "repo": "ship", "attempt": 1, "ok": true, "changed": true}

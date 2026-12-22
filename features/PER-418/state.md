@@ -1,27 +1,29 @@
 ---
 schema_version: 1
 key: PER-418
-status: waiting_architect_review
-current_node: architect_gate
+status: in_development
+current_node: dev
 track: standard
 involved_repos:
 - ship
 - ui
 depends_on: []
 owner: pavc
-lease_until: '2026-12-24T10:44:54.130789+00:00'
-revision: 20
+lease_until: '2026-12-24T11:07:18.913967+00:00'
+revision: 36
 hub_sha: null
 ticket_hash: 197374594acc9e8d
 jira_hash: 197374594acc9e8d
-tpm_approved: false
-specs_locked: false
+tpm_approved: true
+specs_locked: true
 skills_lock:
   bmad: 1cbcfa272fe65787c06a1fa164a901f46117cca7
 stories:
 - 01-ship
 - 02-ui
-child_ticket_keys: []
+child_ticket_keys:
+- PER-419
+- PER-420
 critic_iterations: 2
 dev_retries: 0
 pr_revision_rounds: 0
@@ -30,16 +32,16 @@ pr_ids:
   hub_plan: '3'
   hub_arch: '4'
   hub: '4'
-waiting_for: architect_review
+waiting_for: null
 pending_merge_gate: null
 tokens_in: 340775
 tokens_out: 101656
 cost_anthropic_usd: 4.409955
-cursor_tokens_in: 0
-cursor_tokens_out: 0
-cursor_cache_read_tokens: 0
+cursor_tokens_in: 52393
+cursor_tokens_out: 8803
+cursor_cache_read_tokens: 710656
 cursor_cache_write_tokens: 0
-cost_cursor_usd: 0.0
+cost_cursor_usd: 0.512932
 history:
 - node: triage
   note: repo graph picked ship, ui
@@ -101,6 +103,28 @@ history:
 - node: architect_gate
   note: awaiting human hub PR approval
   at: '2026-12-22T10:56:31.596237+00:00'
+- node: catch_up
+  note: "hub comments \u2192 planner revision"
+  at: '2026-12-22T11:02:24.286984+00:00'
+- node: architect_gate
+  note: approved via hub PR (reconcile)
+  at: '2026-12-22T11:07:18.862234+00:00'
+- node: architect_gate
+  note: "forge unlocked architect_review \u2192 resume"
+  at: '2026-12-22T11:07:18.914051+00:00'
+- node: dev
+  note: 'sub-issues created from the approved breakdown: PER-419, PER-420'
+  at: '2026-12-22T11:07:48.875254+00:00'
+- node: dev
+  note: starting
+  at: '2026-12-22T11:07:48.875369+00:00'
+- node: dev
+  note: 'not checked before PR, commands empty in project.yaml: repos.ship.commands.test,
+    repos.ship.commands.lint, repos.ui.commands.test, repos.ui.commands.lint'
+  at: '2026-12-22T11:07:48.875413+00:00'
+- node: dev
+  note: done 01-ship
+  at: '2026-12-22T11:14:48.659471+00:00'
 ---
 
 # Feature state

@@ -1,0 +1,22 @@
+I'll start by reading the story and code context so I can implement only what PER-418 story 01-ship asks for.
+The story is specific: add delivery-window fields to `GetQuote`, implement the calculation, and add tests. I'll inspect the current ship service files next.
+`protoc` and `go` are not on PATH, so I'll locate the toolchain and then apply the proto and code changes.
+I'll apply the proto, delivery-window, `GetQuote`, and test changes, then regenerate the protobuf files.
+`GetQuote` now returns an estimated delivery window next to the existing shipping cost. Callers that only read `cost_usd` keep working because the new fields are additive.
+
+**Behavior**
+- `GetQuoteResponse` includes `delivery_earliest` (field 2) and `delivery_latest` (field 3) as `YYYY-MM-DD` UTC dates. (AC-1)
+- Orders of 10 items or fewer: earliest is 3 business days after the UTC order date, latest is 5. Weekends are skipped. (AC-2)
+- More than 10 items (sum of quantities): both dates move out by 2 extra business days. Exactly 10 adds nothing. (AC-3)
+
+**Tests**
+`go test ./...` and `go vet ./...` both passed. The new tests cover weekday, Friday, Saturday, more than 10 items, the 10-item boundary, and the RPC response. (AC-8)
+
+**Files changed**
+- `protos/demo.proto` — added the two response fields
+- `genproto/demo.pb.go` — regenerated with `protoc-gen-go v1.34.2` and `protoc v6.31.1` (`genproto.sh`’s `../../protos` path does not resolve here, so generation used `./protos`)
+- `delivery.go` — new window calculation and `nowUTC` clock seam
+- `main.go` — `GetQuote` fills the delivery dates from the item-quantity sum
+- `shippingservice_test.go` — six new tests
+
+`genproto/demo_grpc.pb.go` was regenerated and had no diff.The earlier search for `go` and `protoc` finished: neither was on the host PATH. The story work already used Docker’s Go 1.27.1 image and a downloaded `protoc` 6.31.1, and `go test ./...` plus `go vet ./...` passed.
