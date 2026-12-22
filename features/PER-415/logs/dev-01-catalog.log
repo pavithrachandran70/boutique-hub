@@ -60,3 +60,7 @@ Story 01-catalog is already in place on `feat/PER-415`. This pass made no catalo
 `go test ./...` and `go vet ./...` passed in Docker (`golang:1.27.1`). The working tree is clean.
 
 **Forge comment 5014298437.** That review is on the UI PR (`boutique-frontend` #10), not catalog. In the sibling UI worktree, `main.go` currently registers `/search` and does not register `/product/{id}`. Story 01-catalog leaves UI route registration to story 02-ui, so this catalog pass did not change `ui/main.go`.The Go lookup failed because `go` is not installed on this machine’s `PATH`. Catalog tests still ran in Docker and passed, so story 01-catalog remains complete with a clean working tree.
+I'll start by reading the story, code context, and the PR review comment so the `/product/{id}` route can be restored alongside `/search`.
+The story is catalog-only, but the forge comment is about a missing `/product/{id}` route. I’ll inspect this repo’s current code and git history to see what actually needs changing.
+The missing `/product/{id}` route is in the UI worktree. I’ll confirm the PR comment, the current `main.go` registration, and what story 02-ui requires before changing anything.
+The Go image is already available, so I’ll stop the slow filesystem search and restore the missing product route in the UI worktree.

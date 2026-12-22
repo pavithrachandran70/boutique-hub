@@ -22,7 +22,7 @@ Query-only callers must behave exactly as before. Matching on name and descripti
   - the proto check against this story's block (regenerate with `genproto.sh` only if it differs)
   - `searchCatalog` in `rpc.go`
   - `searchHandler` in `handlers.go`
-  - the `/search` route in `main.go`. It is **added** next to the existing route registrations. The existing `r.HandleFunc(baseUrl+"/product/{id}", svc.productHandler)` registration (and every other existing route) must stay in place. Replacing it would make every product card link return 404, on the home page and on the results page (AC-2). Direct handler unit tests do not catch this, so Story 02-ui must check the registrations in `main.go` after the edit.
+  - the `/search` route in `main.go`
   - `templates/search.html`, `templates/product_card.html` and the header search form in `templates/header.html`
   - the tests in `handlers_test.go`, including the frontend handler cases (results, no results, empty query, category filter, catalog error) and the contract-compatibility test `TestSearchProductsRequestHasCategory`
 - This story only supplies the contract that Story 02-ui copies. Its own 4 tests are the catalog-side contract-compatibility cases.
@@ -162,7 +162,7 @@ The sameness check between the `catalog` and `ui` `SearchProductsRequest` blocks
 ## Out of scope
 
 - Any change to how the catalog matches `query` against name and description.
-- Any change in the `ui` repo, including its copy of the proto, its generated code, the search handler, templates, header search box and route registration. Story 02-ui owns them. That story must add the `/search` route without removing or replacing the existing `/product/{id}` route or any other existing route.
+- Any change in the `ui` repo, including its copy of the proto, its generated code, the search handler, templates and header search box. Story 02-ui owns them.
 - Any new RPC or new field beyond `category`.
 - Changing the current behavior of an empty `query` with a non-empty `category`. It stays as it is today.
 - Making the category comparison case-insensitive. The contract is exact and case-sensitive.

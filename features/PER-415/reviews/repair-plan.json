@@ -4,7 +4,6 @@
   ],
   "tier": "moderate",
   "stories": [
-    "01-catalog",
     "02-ui"
   ],
   "items": [
@@ -14,6 +13,5 @@
       "path": "main.go",
       "tier": "moderate"
     }
-  ],
-  "failed_at": "dev"
+  ]
 }

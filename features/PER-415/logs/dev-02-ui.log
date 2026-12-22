@@ -33,3 +33,39 @@ The UI and catalog `SearchProductsRequest` blocks already match (`query = 1`, `c
 - `go test ./...` passed, including the existing home-handler tests
 - `go vet` still reports only the pre-existing `money` lock-copy warnings; none come from the search code
 - No browser tools were available, and the storefront needs the other services, so the UI was checked through the handler tests that render the templatesThe Go lookup finished: there is no `go` binary on this machine’s PATH. Tests were run with the `golang:1.27.1` Docker image instead, and `go test ./...` passed for the search work.
+Error: Authentication required. Please run 'agent login' first, or set CURSOR_API_KEY environment variable, or pass --api-key-file, or set CURSOR_API_KEY_FILE.
+Error: Authentication required. Please run 'agent login' first, or set CURSOR_API_KEY environment variable, or pass --api-key-file, or set CURSOR_API_KEY_FILE.
+Error: Authentication required. Please run 'agent login' first, or set CURSOR_API_KEY environment variable, or pass --api-key-file, or set CURSOR_API_KEY_FILE.
+Error: Authentication required. Please run 'agent login' first, or set CURSOR_API_KEY environment variable, or pass --api-key-file, or set CURSOR_API_KEY_FILE.
+Error: Authentication required. Please run 'agent login' first, or set CURSOR_API_KEY environment variable, or pass --api-key-file, or set CURSOR_API_KEY_FILE.
+Error: Authentication required. Please run 'agent login' first, or set CURSOR_API_KEY environment variable, or pass --api-key-file, or set CURSOR_API_KEY_FILE.
+I'll start by reading the story, code context, and the PR comment so the route fix and AC work stay aligned.
+The story is a Go storefront search page, and the PR comment is about keeping `/product/{id}` registered. I’ll inspect the current code and the last error next.
+The story is already committed, but `/product/{id}` is missing from `main.go`. I’ll read the rest of the implementation and restore that route.
+The search page is in place; the product route was swapped out. I’ll restore `/product/{id}`, add `/search` beside it, and put the missing card-link check back in the results test.
+Go is missing from PATH, so I’ll locate the toolchain and then run tests.
+Tests will run in the local Go image. After that I’ll check the live storefront routes.
+I’ll start this UI against the live catalog on port 8081 and exercise search, product pages, and the header form.
+The PR review issue is fixed: `/search` is registered as its own route, and `/product/{id}` is registered again with `svc.productHandler`. Product cards on the home and results pages can open product detail pages, and add-to-cart from those pages works.
+
+The rest of story 02-ui was already in the branch. This pass restored the missing product route and put the AC-2 card-link check back in `TestSearchHandlerResults`.
+
+**Route registration in `main.go`**
+```150:152:main.go
+	r.HandleFunc(baseUrl+"/", svc.homeHandler).Methods(http.MethodGet, http.MethodHead)
+	r.HandleFunc(baseUrl+"/search", svc.searchHandler).Methods(http.MethodGet, http.MethodHead) // AC-1
+	r.HandleFunc(baseUrl+"/product/{id}", svc.productHandler).Methods(http.MethodGet, http.MethodHead)
+```
+
+Against `origin/main`, the `main.go` diff only adds the `/search` line. Every existing `HandleFunc` is still present.
+
+**Verification**
+- `go test ./...` passed, including the six search tests and the home-handler regression tests.
+- `go vet ./...` still reports the existing `money` lock-copy warnings; none come from this change.
+- Live check on a frontend started from this worktree: header search, `/search?q=mug` and `MUG`, kitchen filter, empty-query redirect, no-results page, product page `/product/6E92ZMYYFZ`, and add-to-cart all succeeded. Headless Chrome confirmed the same pages on desktop and a mobile viewport. Interactive browser tools were not available.
+
+**Files changed this pass**
+- `main.go`
+- `handlers_test.go`
+
+The working tree is uncommitted.The Go lookup finished: there is no `go` binary on this machine. Tests and the live check already ran in the local `golang:1.27.1` Docker image, and those results still stand.

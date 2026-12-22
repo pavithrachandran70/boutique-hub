@@ -1,15 +1,15 @@
 ---
 schema_version: 1
 key: PER-415
-status: escalated
-current_node: pr_review
+status: in_development
+current_node: dev
 track: standard
 involved_repos:
 - ui
 depends_on: []
 owner: pavc
 lease_until: '2026-12-24T08:10:22.595685+00:00'
-revision: 122
+revision: 149
 hub_sha: null
 ticket_hash: 76115a03fe9bb399
 jira_hash: 76115a03fe9bb399
@@ -33,16 +33,16 @@ pr_ids:
   hub: '2'
   catalog: '2'
   ui: '10'
-waiting_for: feature_pr_human
+waiting_for: null
 pending_merge_gate: null
-tokens_in: 968912
-tokens_out: 178693
-cost_anthropic_usd: 7.714396
-cursor_tokens_in: 334546
-cursor_tokens_out: 45304
-cursor_cache_read_tokens: 3444992
+tokens_in: 1792172
+tokens_out: 286411
+cost_anthropic_usd: 12.607867
+cursor_tokens_in: 409527
+cursor_tokens_out: 54954
+cursor_cache_read_tokens: 4574592
 cursor_cache_write_tokens: 0
-cost_cursor_usd: 2.663412
+cost_cursor_usd: 3.436074
 history:
 - node: triage
   note: repo graph picked ui
@@ -288,6 +288,137 @@ history:
   note: "fix failed at dev (dev_failure) \u2192 feature_pr_human (retry: adlc review\
     \ fix)"
   at: '2026-12-22T09:16:23.656530+00:00'
+- node: pr_review
+  note: fix:ui:issue:moderate:The diff replaces the existing `r.HandleFunc(baseUrl+"/product/{id}",
+    svc.produc
+  at: '2026-12-22T09:18:42.766341+00:00'
+- node: pr_review
+  note: retry of the failed fix, round=1
+  at: '2026-12-22T09:18:44.426957+00:00'
+- node: pr_review
+  note: auto-fix tier=moderate round=1
+  at: '2026-12-22T09:18:44.428957+00:00'
+- node: pr_review
+  note: "route moderate \u2192 loop pr_fix_moderate: designer \u2192 test_architect\
+    \ \u2192 dev \u2192 pre_pr_qa \u2192 pr_review"
+  at: '2026-12-22T09:18:45.574495+00:00'
+- node: designer
+  note: lld updated
+  at: '2026-12-22T09:20:40.276358+00:00'
+- node: test_architect
+  note: tests appended
+  at: '2026-12-22T09:22:02.780141+00:00'
+- node: dev
+  note: starting
+  at: '2026-12-22T09:22:02.784516+00:00'
+- node: dev
+  note: 'not checked before PR, commands empty in project.yaml: repos.ui.commands.test,
+    repos.ui.commands.lint'
+  at: '2026-12-22T09:22:02.784573+00:00'
+- node: pr_review
+  note: "fix failed at dev (interrupted) \u2192 feature_pr_human (retry: adlc review\
+    \ fix)"
+  at: '2026-12-22T09:45:31.347526+00:00'
+- node: pr_review
+  note: fix:ui:issue:moderate:The diff replaces the existing `r.HandleFunc(baseUrl+"/product/{id}",
+    svc.produc
+  at: '2026-12-22T09:45:43.363293+00:00'
+- node: pr_review
+  note: retry of the failed fix, round=1
+  at: '2026-12-22T09:45:44.770059+00:00'
+- node: pr_review
+  note: auto-fix tier=moderate round=1
+  at: '2026-12-22T09:45:44.773397+00:00'
+- node: pr_review
+  note: "route moderate \u2192 loop pr_fix_moderate: designer \u2192 test_architect\
+    \ \u2192 dev \u2192 pre_pr_qa \u2192 pr_review"
+  at: '2026-12-22T09:45:45.974840+00:00'
+- node: designer
+  note: lld updated
+  at: '2026-12-22T09:47:11.727508+00:00'
+- node: test_architect
+  note: tests appended
+  at: '2026-12-22T09:48:14.255636+00:00'
+- node: dev
+  note: starting
+  at: '2026-12-22T09:48:14.257563+00:00'
+- node: dev
+  note: 'not checked before PR, commands empty in project.yaml: repos.ui.commands.test,
+    repos.ui.commands.lint'
+  at: '2026-12-22T09:48:14.257579+00:00'
+- node: dev
+  note: 'failed 02-ui: agent made no code changes (agent status=error: agent exit
+    1)'
+  at: '2026-12-22T09:48:19.932645+00:00'
+- node: pr_review
+  note: "fix failed at dev (dev_failure) \u2192 feature_pr_human (retry: adlc review\
+    \ fix)"
+  at: '2026-12-22T09:48:19.945902+00:00'
+- node: pr_review
+  note: fix:ui:issue:moderate:The diff replaces the existing `r.HandleFunc(baseUrl+"/product/{id}",
+    svc.produc
+  at: '2026-12-22T09:50:09.059020+00:00'
+- node: pr_review
+  note: retry of the failed fix, round=1
+  at: '2026-12-22T09:50:10.527945+00:00'
+- node: pr_review
+  note: auto-fix tier=moderate round=1
+  at: '2026-12-22T09:50:10.529528+00:00'
+- node: pr_review
+  note: "route moderate \u2192 loop pr_fix_moderate: designer \u2192 test_architect\
+    \ \u2192 dev \u2192 pre_pr_qa \u2192 pr_review"
+  at: '2026-12-22T09:50:11.917623+00:00'
+- node: designer
+  note: lld updated
+  at: '2026-12-22T09:51:32.442261+00:00'
+- node: test_architect
+  note: tests appended
+  at: '2026-12-22T09:52:30.831975+00:00'
+- node: dev
+  note: starting
+  at: '2026-12-22T09:52:30.834372+00:00'
+- node: dev
+  note: 'not checked before PR, commands empty in project.yaml: repos.ui.commands.test,
+    repos.ui.commands.lint'
+  at: '2026-12-22T09:52:30.834393+00:00'
+- node: dev
+  note: 'failed 02-ui: agent made no code changes (agent status=error: agent exit
+    1)'
+  at: '2026-12-22T09:52:33.777631+00:00'
+- node: pr_review
+  note: "fix failed at dev (dev_failure) \u2192 feature_pr_human (retry: adlc review\
+    \ fix)"
+  at: '2026-12-22T09:52:33.789479+00:00'
+- node: pr_review
+  note: fix:ui:issue:moderate:The diff replaces the existing `r.HandleFunc(baseUrl+"/product/{id}",
+    svc.produc
+  at: '2026-12-22T09:55:11.522878+00:00'
+- node: pr_review
+  note: retry of the failed fix, round=1
+  at: '2026-12-22T09:55:12.891105+00:00'
+- node: pr_review
+  note: auto-fix tier=moderate round=1
+  at: '2026-12-22T09:55:12.893284+00:00'
+- node: pr_review
+  note: "route moderate \u2192 loop pr_fix_moderate: designer \u2192 test_architect\
+    \ \u2192 dev \u2192 pre_pr_qa \u2192 pr_review"
+  at: '2026-12-22T09:55:15.050658+00:00'
+- node: designer
+  note: lld updated
+  at: '2026-12-22T09:56:39.704910+00:00'
+- node: test_architect
+  note: tests appended
+  at: '2026-12-22T09:57:37.281228+00:00'
+- node: dev
+  note: starting
+  at: '2026-12-22T09:57:37.282701+00:00'
+- node: dev
+  note: 'not checked before PR, commands empty in project.yaml: repos.ui.commands.test,
+    repos.ui.commands.lint'
+  at: '2026-12-22T09:57:37.282723+00:00'
+- node: dev
+  note: done 02-ui
+  at: '2026-12-22T10:03:42.109136+00:00'
 ---
 
 # Feature state
