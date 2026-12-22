@@ -1,0 +1,37 @@
+{
+  "items": [
+    {
+      "id": "C1",
+      "file": "specs/PER-418-ui.md",
+      "section": "## 2. Contracts \u203a ### 2.3 Internal contracts in `ui",
+      "quote": "func (fe *frontendServer) getShippingQuote(ctx context.Context, items []*pb.CartItem, currency string) (shippingQuoteResult, error)",
+      "match": [],
+      "problem": "This changes the signature of `getShippingQuote` (now `getShippingQuote(ctx context.Context, items []*pb.CartItem, currency string) (shippingQuoteResult, error)`), but 1 of its 2 call(s) in the code are in no document: `placeOrderHandler` in `ui/handlers.go`: `shippingCost, shipErr := fe.getShippingQuote(r.Context(), cart, currentCurrency(r))`.",
+      "change": "For each call listed, quote its line and say what replaces it (or keep `getShippingQuote`'s current signature and add a new function for the new shape).",
+      "status": "fixed",
+      "reason": "confirmed in round 2",
+      "round": 1,
+      "decision": "",
+      "severity": "blocking",
+      "code_claim": false,
+      "quote_not_found": false,
+      "blocks_because": "Every call to a function whose parameters or return type change must change with it; the calls the documents leave out stop building or pass the wrong thing.",
+      "disputed": "",
+      "earlier": "",
+      "for_person": "",
+      "found_by_code": true,
+      "trail": [
+        "round 1: raised (blocking)",
+        "round 1: unchecked: fixed in `specs/PER-418-ui.md`, not checked yet",
+        "round 2: fixed: confirmed in round 2"
+      ],
+      "fix_rounds": [
+        1
+      ],
+      "pr_comment": "",
+      "pr_path": "",
+      "pr_line": 0,
+      "pr_seen": []
+    }
+  ]
+}
