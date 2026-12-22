@@ -12,7 +12,7 @@ Pricing refactor inside one existing component of the ship repo (rates into a ta
 
 ## Steps
 
-1. [ ] **analyst (inline_story)** — The ticket already gives exact rules and acceptance criteria, so one inline story is enough for Dev to code from.
+1. [x] **analyst (inline_story)** — The ticket already gives exact rules and acceptance criteria, so one inline story is enough for Dev to code from.
    - focus: Keep the story to the ticket's rule order (empty cart, then free at $75 or more, then more than 10 items at $14.99, then $8.99). State that a missing or non-USD subtotal counts as below the free threshold. Carry over the named constants, the new function in quote.go called from GetQuote, and the listed unit test cases. Make clear that GetQuoteRequest, GetQuoteResponse and the gRPC interface do not change.
 2. [ ] **architect_gate (review)** _(auto)_ — Human approval of specs and this plan before Dev.
 3. [ ] **dev** _(auto)_ — Loop delivery.
