@@ -1,7 +1,7 @@
 ---
 schema_version: 1
 key: PER-415
-status: escalated
+status: in_development
 current_node: dev
 track: standard
 involved_repos:
@@ -9,7 +9,7 @@ involved_repos:
 depends_on: []
 owner: pavc
 lease_until: '2026-12-24T08:10:22.595685+00:00'
-revision: 102
+revision: 108
 hub_sha: null
 ticket_hash: 76115a03fe9bb399
 jira_hash: 76115a03fe9bb399
@@ -31,16 +31,16 @@ pr_ids:
   hub_plan: '1'
   hub_arch: '2'
   hub: '2'
-waiting_for: dev_failure
+waiting_for: null
 pending_merge_gate: null
 tokens_in: 635322
 tokens_out: 143482
 cost_anthropic_usd: 5.79641
-cursor_tokens_in: 0
-cursor_tokens_out: 0
-cursor_cache_read_tokens: 0
+cursor_tokens_in: 92029
+cursor_tokens_out: 19289
+cursor_cache_read_tokens: 1697792
 cursor_cache_write_tokens: 0
-cost_cursor_usd: 0.0
+cost_cursor_usd: 1.148688
 history:
 - node: triage
   note: repo graph picked ui
@@ -208,6 +208,19 @@ history:
   note: 'failed 02-ui: agent made no code changes (agent status=error: agent exit
     1)'
   at: '2026-12-22T08:32:23.896373+00:00'
+- node: catch_up
+  note: manual commit 86dd21020384dd9d2c13190b85b5967c0e81523f
+  at: '2026-12-22T08:34:41.718707+00:00'
+- node: dev
+  note: starting
+  at: '2026-12-22T08:35:01.850903+00:00'
+- node: dev
+  note: 'not checked before PR, commands empty in project.yaml: repos.ui.commands.test,
+    repos.ui.commands.lint'
+  at: '2026-12-22T08:35:01.850927+00:00'
+- node: dev
+  note: done 02-ui
+  at: '2026-12-22T08:41:07.353185+00:00'
 ---
 
 # Feature state

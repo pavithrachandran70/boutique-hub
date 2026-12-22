@@ -1,3 +1,35 @@
 Error: [unavailable] getaddrinfo EAI_AGAIN api2.cursor.sh
 Error: [unavailable] getaddrinfo EAI_AGAIN api2.cursor.sh
 Error: [unavailable] getaddrinfo EAI_AGAIN api2.cursor.sh
+I'll start by reading the story, code context, and project layout so I can implement only PER-415 story 02-ui.
+The story is a Go storefront search feature. I'll read the existing handlers, templates, and tests next, and skip the BMAD setup as requested.
+The UI and catalog `SearchProductsRequest` blocks match, so the proto stays unchanged. Next I’ll add the search handler, templates, and tests.
+The header search button is now the first submit control on the product page, so I’ll retarget the existing product-page test to the Add To Cart button.
+Story 02-ui is in place: shoppers can search from the header, see `/search` results with category filters, and get an in-page error if the catalog fails.
+
+The UI and catalog `SearchProductsRequest` blocks already match (`query = 1`, `category = 2`), so the proto was left unchanged.
+
+**What shoppers get**
+- Header search form on every page; submit goes to `/search?q=...` (AC-1)
+- Results use the home-page cards and the selected currency (AC-2)
+- Category filter: All plus catalog categories (AC-3)
+- Query is sent to the catalog unaltered (AC-4)
+- Empty matches show `No products found for '<query>'` and a home link (AC-5)
+- Empty or whitespace queries redirect home with no catalog call (AC-6)
+- Catalog errors and timeouts render `We couldn't complete your search. Please try again.` with HTTP 200 (AC-8)
+
+**Files changed**
+- `rpc.go` — `searchCatalog`
+- `handlers.go` — `searchHandler`, timeout, category filters
+- `main.go` — `GET /search`
+- `templates/header.html` — search form
+- `templates/home.html` — shared product cards
+- `templates/product_card.html` — new shared card loop
+- `templates/search.html` — results page
+- `static/styles/styles.css` — search form, filters, empty/error states
+- `handlers_test.go` — six search tests (AC-1 through AC-8) plus a product-page assertion update so the new header submit button does not steal the Add To Cart check
+
+**Verification**
+- `go test ./...` passed, including the existing home-handler tests
+- `go vet` still reports only the pre-existing `money` lock-copy warnings; none come from the search code
+- No browser tools were available, and the storefront needs the other services, so the UI was checked through the handler tests that render the templatesThe Go lookup finished: there is no `go` binary on this machine’s PATH. Tests were run with the `golang:1.27.1` Docker image instead, and `go test ./...` passed for the search work.
