@@ -21,3 +21,4 @@
 2026-12-22T14:07:07.627785+00:00 dev cursor 01-ship usage model=Grok 4.7 256K High in=63775 out=13139 cache_read=902016 cache_write=0 ms=280932 usd=0.657392
 2026-12-22T14:07:07.669059+00:00 warning: no test command configured for ship; verification skipped
 2026-12-22T14:07:07.687002+00:00 dev verify 01-ship PASS attempt=1
+2026-12-22T14:07:14.918258+00:00 node end dev waiting=human_pr
