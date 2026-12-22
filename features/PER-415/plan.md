@@ -24,7 +24,7 @@ Adding storefront search is a cross-service feature: the SearchProductsRequest p
    - focus: Map each unit test case in the acceptance criteria to the frontend handler, and add contract-compatibility cases for the proto change.
 6. [x] **merge_pack (pack)** _(auto)_ — Loop feature_with_architecture: Deterministic merged_plan.md from ordered specs and story summaries.
 7. [x] **critic (consistency_check)** — Requirements, HLD, breakdown and stories must agree on the shared proto contract across both repos.
-8. [ ] **architect_gate (review)** _(auto)_ — Human approval of specs and this plan before Dev.
+8. [x] **architect_gate (review)** _(auto)_ — Human approval of specs and this plan before Dev.
 9. [ ] **dev** _(auto)_ — Loop delivery.
 10. [ ] **pre_pr_qa** _(auto)_ — Loop delivery.
 11. [ ] **open_pr** _(auto)_ — Loop delivery.

@@ -1,1 +1,4 @@
-2026-12-22T07:33:21.163968+00:00 designer: NotFoundError: Error code: 404 - {'type': 'error', 'error': {'type': 'not_found_error', 'message': 'model: claude-sonnet-4-20250514 was not found. It was retired on 2026-06-15. See https://platform.claude.com/docs/en/about-claude/model-deprecations'}, 'request_id': 'req_011CiGNnHeQJ74sTDZatJqD5'}
+agent made no code changes (agent status=error: agent exit 1)
+no test command configured; verification skipped
+agent exit 1
+Error: [unavailable] getaddrinfo EAI_AGAIN api2.cursor.sh

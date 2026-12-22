@@ -1,0 +1,5 @@
+I'll start by reading the story, code context, and relevant project skills so I can implement only what PER-415 story 01-catalog asks for.
+The story is a Go catalog contract change, so I’m reading the proto, SearchProducts implementation, tests, and codegen next.
+The proto and `SearchProducts` already match the contract. I’ll tag the implementing code and add the four catalog-side tests the story requires.
+The proto already matched the story block, so I’m reverting the extra AC-1 comment and keeping that tag on the Go implementation instead.
+RetriableError: Connection stalled repeatedly

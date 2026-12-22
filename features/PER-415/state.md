@@ -1,39 +1,41 @@
 ---
 schema_version: 1
 key: PER-415
-status: waiting_architect_review
-current_node: architect_gate
+status: escalated
+current_node: dev
 track: standard
 involved_repos:
 - ui
 depends_on: []
 owner: pavc
-lease_until: '2026-12-24T07:13:54.585603+00:00'
-revision: 72
+lease_until: '2026-12-24T08:10:22.595685+00:00'
+revision: 102
 hub_sha: null
 ticket_hash: 76115a03fe9bb399
 jira_hash: 76115a03fe9bb399
-tpm_approved: false
-specs_locked: false
+tpm_approved: true
+specs_locked: true
 skills_lock:
   bmad: 1cbcfa272fe65787c06a1fa164a901f46117cca7
 stories:
 - 01-catalog
 - 02-ui
-child_ticket_keys: []
+child_ticket_keys:
+- PER-416
+- PER-417
 critic_iterations: 2
-dev_retries: 0
+dev_retries: 3
 pr_revision_rounds: 0
 gate_rounds: {}
 pr_ids:
   hub_plan: '1'
   hub_arch: '2'
   hub: '2'
-waiting_for: architect_review
+waiting_for: dev_failure
 pending_merge_gate: null
-tokens_in: 579976
-tokens_out: 142307
-cost_anthropic_usd: 5.286805
+tokens_in: 635322
+tokens_out: 143482
+cost_anthropic_usd: 5.79641
 cursor_tokens_in: 0
 cursor_tokens_out: 0
 cursor_cache_read_tokens: 0
@@ -157,6 +159,55 @@ history:
 - node: architect_gate
   note: awaiting human hub PR approval
   at: '2026-12-22T07:49:43.790552+00:00'
+- node: catch_up
+  note: "hub comments \u2192 planner revision"
+  at: '2026-12-22T07:57:19.156719+00:00'
+- node: architect_gate
+  note: "reviewer answered C1 \u2192 fix"
+  at: '2026-12-22T08:03:25.860202+00:00'
+- node: critic
+  note: 'disputed C1: `stories/02-ui.md` `## Tests` already plans 6 tests, matching
+    the breakdown. It opens with "6 tests, matching breakdown.md Story 2 Verification
+    Approach. Tests 1 to 5 are the AC-9 cases (results, no results, empty query, category
+    filter, catalog error). Test 6 is the contract-compatibility case for the proto
+    (AC-7)." It then lists `TestSearchHandlerResults`, `TestSearchHandlerNoResults`,
+    `TestSearchHandlerEmptyQuery`, `TestSearchHandlerCategoryFilter`, `TestSearchHandlerCatalogError`
+    and `TestSearchProductsRequestHasCategory`, in the breakdown''s order. It also
+    says "The existing `TestHomeHandlerWithCategory`, `TestHomeHandlerEmptyCategory`
+    and `TestHomeHandlerWithoutCategory` tests are the regression guard for the shared
+    card extraction. They are not part of the 6 new tests and must still pass unchanged."
+    The reviewer''s decision is to keep `## Tests` as written.'
+  at: '2026-12-22T08:03:56.611502+00:00'
+- node: critic
+  note: "code checks found 1: The breakdown's Verification Approach for Story 2 says\
+    \ \u201C6 tests\u201D, but this story"
+  at: '2026-12-22T08:04:03.650431+00:00'
+- node: critic
+  note: "kept earlier IDs: C2 \u2192 C1"
+  at: '2026-12-22T08:04:03.656066+00:00'
+- node: architect_gate
+  note: approved via hub PR (reconcile)
+  at: '2026-12-22T08:10:22.539984+00:00'
+- node: architect_gate
+  note: "forge unlocked architect_review \u2192 resume"
+  at: '2026-12-22T08:10:22.595727+00:00'
+- node: dev
+  note: 'sub-issues created from the approved breakdown: PER-416, PER-417'
+  at: '2026-12-22T08:10:47.869011+00:00'
+- node: dev
+  note: starting
+  at: '2026-12-22T08:10:47.869133+00:00'
+- node: dev
+  note: 'not checked before PR, commands empty in project.yaml: repos.ui.commands.test,
+    repos.ui.commands.lint'
+  at: '2026-12-22T08:10:47.869166+00:00'
+- node: dev
+  note: done 01-catalog (verify-ok; agent status=error)
+  at: '2026-12-22T08:25:01.845780+00:00'
+- node: dev
+  note: 'failed 02-ui: agent made no code changes (agent status=error: agent exit
+    1)'
+  at: '2026-12-22T08:32:23.896373+00:00'
 ---
 
 # Feature state
