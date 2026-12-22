@@ -1,0 +1,167 @@
+{
+  "schema_version": 1,
+  "key": "PER-415",
+  "source": "llm",
+  "summary": "Adding storefront search is a cross-service feature: the SearchProductsRequest proto gains a `category` field shared by the ui and catalog services, so it needs an HLD, a story breakdown and a cross-document check.",
+  "track_hint": "standard",
+  "loop": "feature_with_architecture",
+  "delivery": "delivery",
+  "pr_fix": [
+    "pr_fix_minor",
+    "pr_fix_moderate"
+  ],
+  "loops": [
+    "feature_with_architecture",
+    "delivery",
+    "pr_fix_minor",
+    "pr_fix_moderate"
+  ],
+  "steps": [
+    {
+      "node": "analyst",
+      "activity": "requirements",
+      "why": "The ticket has many acceptance criteria that must become clear Given/When/Then requirements.",
+      "instructions": "Cover the header search box, results page, category filter, case-insensitive matching, no-results, empty query, catalog error handling and the shared proto contract. Keep autocomplete, ranking and typo tolerance out of scope.",
+      "auto": false,
+      "status": "done",
+      "rerun": false
+    },
+    {
+      "node": "architect",
+      "activity": "hld",
+      "why": "The shared SearchProductsRequest contract (adding `category`) spans the ui and catalog repos and must be backward compatible.",
+      "instructions": "Settle one SearchProductsRequest definition for both services. Make the `category` field additive so callers that send only `query` still work. Cover how the frontend gets the category list, the error and timeout handling, and the route and URL contract (/search?q=&category=).",
+      "auto": false,
+      "status": "done",
+      "rerun": false
+    },
+    {
+      "node": "scrum_master",
+      "activity": "breakdown",
+      "why": "The work splits into separately implementable stories: the proto contract change and the frontend search UI and handler.",
+      "instructions": "Split by repo slice and order the stories so the proto change comes before the frontend work that uses it.",
+      "auto": false,
+      "status": "done",
+      "rerun": false
+    },
+    {
+      "node": "designer",
+      "activity": "lld",
+      "why": "The frontend stories need a file-by-file plan (handler, route, template, header change, proto client) before coding.",
+      "instructions": "Give a file plan for the ui repo: the new handler, the template, the header search box and the use of the updated proto.",
+      "auto": false,
+      "status": "done",
+      "rerun": false
+    },
+    {
+      "node": "test_architect",
+      "activity": "tests",
+      "why": "The acceptance criteria list explicit edge cases (results, no results, empty query, category filter, catalog error) that map directly to tests.",
+      "instructions": "Map each unit test case in the acceptance criteria to the frontend handler, and add contract-compatibility cases for the proto change.",
+      "auto": false,
+      "status": "done",
+      "rerun": false
+    },
+    {
+      "node": "merge_pack",
+      "activity": "pack",
+      "why": "Loop feature_with_architecture: Deterministic merged_plan.md from ordered specs and story summaries.",
+      "instructions": "",
+      "auto": true,
+      "status": "done",
+      "rerun": false
+    },
+    {
+      "node": "critic",
+      "activity": "consistency_check",
+      "why": "Requirements, HLD, breakdown and stories must agree on the shared proto contract across both repos.",
+      "instructions": "",
+      "auto": false,
+      "status": "done",
+      "rerun": false
+    },
+    {
+      "node": "architect_gate",
+      "activity": "review",
+      "why": "Human approval of specs and this plan before Dev.",
+      "instructions": "",
+      "auto": true,
+      "status": "pending",
+      "rerun": false
+    },
+    {
+      "node": "dev",
+      "activity": null,
+      "why": "Loop delivery.",
+      "instructions": "",
+      "auto": true,
+      "status": "pending",
+      "rerun": false
+    },
+    {
+      "node": "pre_pr_qa",
+      "activity": null,
+      "why": "Loop delivery.",
+      "instructions": "",
+      "auto": true,
+      "status": "pending",
+      "rerun": false
+    },
+    {
+      "node": "open_pr",
+      "activity": null,
+      "why": "Loop delivery.",
+      "instructions": "",
+      "auto": true,
+      "status": "pending",
+      "rerun": false
+    },
+    {
+      "node": "pr_review",
+      "activity": null,
+      "why": "Loop delivery.",
+      "instructions": "",
+      "auto": true,
+      "status": "pending",
+      "rerun": false
+    },
+    {
+      "node": "merge",
+      "activity": null,
+      "why": "Loop delivery.",
+      "instructions": "",
+      "auto": true,
+      "status": "pending",
+      "rerun": false
+    }
+  ],
+  "skipped": [
+    {
+      "node": "tpm_gate",
+      "why": "Scope and acceptance criteria are stated clearly in the ticket, with explicit out-of-scope items, so no product sign-off is needed."
+    }
+  ],
+  "suggested_roles": [],
+  "suggested_loops": [],
+  "checks": [
+    {
+      "line": "N1",
+      "applies": false,
+      "why": "The ticket is not one story inside one component with unchanged interfaces: it adds `category` to the shared SearchProductsRequest proto and spans the ui and catalog services.",
+      "feedback_id": ""
+    }
+  ],
+  "notes": [],
+  "created_at": "2026-12-22T07:12:32.278629+00:00",
+  "version": 1,
+  "trigger": "ticket",
+  "gate": null,
+  "feedback": [],
+  "feedback_errors": [],
+  "seen_feedback_ids": [],
+  "change_summary": "",
+  "changes": null,
+  "addressed": [],
+  "unresolved_questions": [],
+  "requires_review": true
+}

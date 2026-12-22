@@ -1,0 +1,43 @@
+{
+  "items": [
+    {
+      "id": "C1",
+      "file": "stories/02-ui.md",
+      "section": "## Tests",
+      "quote": "(missing)",
+      "match": [
+        [
+          "breakdown.md",
+          "## Execution order \u203a ### Story 2: Shoppers can search from the header, see results on `/search`, filter by category, and see an error message when the catalog fails \u203a #### Verification Approach"
+        ]
+      ],
+      "problem": "The breakdown's Verification Approach for Story 2 says \u201c6 tests\u201d, but this story's ## Tests plans 9.",
+      "change": "Make ## Tests plan exactly the tests the breakdown's Verification Approach lists for Story 2: remove each test it does not list with `REMOVE <id>: <that test's section>`. When the breakdown is the one that is wrong, say so with CANNOT_FIX for the gate.",
+      "status": "open",
+      "reason": "for a person at the gate: not sent to the fixer again: the critic keeps it and the fixer disputes it",
+      "round": 2,
+      "decision": "",
+      "severity": "blocking",
+      "code_claim": false,
+      "quote_not_found": false,
+      "blocks_because": "The test count is agreed in the breakdown and the story must match it: Dev writes the story's tests, so tests are missing or extra against what was agreed.",
+      "disputed": "the story's `## Tests` section already plans 6 tests, the same as the breakdown. It opens with `6 tests, matching breakdown.md Story 2 Verification Approach.` and lists Test 1 `TestSearchHandlerResults`, Test 2 `TestSearchHandlerNoResults`, Test 3 `TestSearchHandlerEmptyQuery`, Test 4 `TestSearchHandlerCategoryFilter`, Test 5 `TestSearchHandlerCatalogError` and Test 6 `TestSearchProductsRequestHasCategory`. These are the same six, in the same order, as the breakdown's Verification Approach. The file plan under `### File: handlers_test.go` says `Adds the six tests and one new stub`. The \"9\" the critic saw is probably the story's 9 acceptance criteria, which is not a test count.",
+      "earlier": "",
+      "for_person": "not sent to the fixer again: the critic keeps it and the fixer disputes it",
+      "found_by_code": true,
+      "trail": [
+        "round 1: raised (blocking)",
+        "round 1: the fixer disputes it: the story's `## Tests` section already plans 6 tests, the same as the breakdown. It opens with `6 tests, matching breakdown.md Story 2 Verification Approach.` and lists Test 1 `TestSearchHandlerResults`, Test 2 `TestSearchHandlerNoResults`, Test 3 `TestSearchHandlerEmptyQuery`, Test 4 `TestSearchHandlerCategoryFilter`, Test 5 `TestSearchHandlerCatalogError` and Test 6 `TestSearchProductsRequestHasCategory`. These are the same six, in the same order, as the breakdown's Verification Approach. The file plan under `### File: handlers_test.go` says `Adds the six tests and one new stub`. The \"9\" the critic saw is probably the story's 9 acceptance criteria, which is not a test count.",
+        "round 1: for a person at the gate: not sent to the fixer again: the critic keeps it and the fixer disputes it",
+        "round 2: the critic numbered it C2; kept as C1",
+        "round 2: raised again (blocking)",
+        "round 2: open: for a person at the gate: not sent to the fixer again: the critic keeps it and the fixer disputes it"
+      ],
+      "fix_rounds": [],
+      "pr_comment": "inline-5013445407",
+      "pr_path": "features/PER-415/stories/02-ui.md",
+      "pr_line": 241,
+      "pr_seen": []
+    }
+  ]
+}
