@@ -18,7 +18,7 @@ A frontend-only 'Recently viewed' row on the home page: one repo, one story acro
    - focus: Name the files for recording a view on the product page, keeping the list in the browser for 30 days, loading products for the home page, rendering the row and mobile/desktop styling. Cover the catalog-missing-product case, where the product is left out and the home page still loads. Use only the existing catalog calls and add no routes.
 3. [x] **test_architect (tests)** — The AC list specific edge cases that should be pinned as tests.
    - focus: Map tests 1:1 to the AC: adding a view, order and the limit of 4, the duplicate moving to the front, the empty case with no row, and a product missing from the catalog.
-4. [ ] **architect_gate (review)** _(auto)_ — Human approval of specs and this plan before Dev.
+4. [x] **architect_gate (review)** _(auto)_ — Human approval of specs and this plan before Dev.
 5. [ ] **dev** _(auto)_ — Loop delivery.
 6. [ ] **pre_pr_qa** _(auto)_ — Loop delivery.
 7. [ ] **open_pr** _(auto)_ — Loop delivery.
