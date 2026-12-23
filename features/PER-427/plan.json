@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "key": "PER-427",
+  "source": "llm",
+  "summary": "Research-only ticket that compares three ways to store orders for an order history page and recommends one, with no code shipped, so the spike loop fits.",
+  "track_hint": "standard",
+  "loop": "spike",
+  "delivery": null,
+  "pr_fix": [],
+  "loops": [
+    "spike"
+  ],
+  "steps": [
+    {
+      "node": "analyst",
+      "activity": "inline_story",
+      "why": "The ticket's question and acceptance criteria need to become one clear story that states what the HLD must answer.",
+      "instructions": "Write one inline story for the research question: where orders should be stored and which service should own them. Turn each acceptance criterion into a checkable item: today's order flow, the five comparison dimensions across the three options, one recommendation with open questions, and proposed follow-up tickets. State that no code changes are made in any repo.",
+      "auto": false,
+      "status": "done",
+      "rerun": false
+    },
+    {
+      "node": "architect",
+      "activity": "hld",
+      "why": "The HLD is where the findings are recorded: the current flow, the option comparison, the recommendation and the follow-up tickets.",
+      "instructions": "Read the repos for context only and change no code. Describe the flow from PlaceOrder through cart, catalog, currency, shipping, payment, email and the response to the frontend, using the services in the repo map. Compare the three options on: services and protos that change, new infrastructure, behavior when the store is down during checkout, how a shopper's orders are found when only a session ID exists, and S/M/L effort. End with one recommendation with reasons, the open questions a person must answer, and follow-up ticket titles with one line each.",
+      "auto": false,
+      "status": "done",
+      "rerun": false
+    },
+    {
+      "node": "merge_pack",
+      "activity": "pack",
+      "why": "Loop spike: Deterministic merged_plan.md from ordered specs and story summaries.",
+      "instructions": "",
+      "auto": true,
+      "status": "done",
+      "rerun": false
+    },
+    {
+      "node": "architect_gate",
+      "activity": "review",
+      "why": "Human approval of specs and this plan before Dev.",
+      "instructions": "",
+      "auto": true,
+      "status": "pending",
+      "rerun": false
+    }
+  ],
+  "skipped": [
+    {
+      "node": "tpm_gate",
+      "why": "The scope and acceptance criteria are stated clearly, and nothing user-facing ships from this ticket."
+    },
+    {
+      "node": "scrum_master",
+      "why": "No stories are built from this ticket; the follow-up tickets are proposed inside the HLD."
+    },
+    {
+      "node": "designer",
+      "why": "No code is written, so no file-level plan is needed."
+    },
+    {
+      "node": "test_architect",
+      "why": "No code ships, so there is nothing to test."
+    },
+    {
+      "node": "critic",
+      "why": "Only one story and one HLD exist, so there is little to cross-check; the human gate can check the HLD against the criteria."
+    }
+  ],
+  "suggested_roles": [],
+  "suggested_loops": [],
+  "checks": [
+    {
+      "line": "N1",
+      "applies": false,
+      "why": "The ticket says it is research only and ships no code, so no working code is expected.",
+      "feedback_id": ""
+    }
+  ],
+  "notes": [],
+  "created_at": "2026-12-23T05:53:02.759586+00:00",
+  "version": 1,
+  "trigger": "ticket",
+  "gate": null,
+  "feedback": [],
+  "feedback_errors": [],
+  "seen_feedback_ids": [],
+  "change_summary": "",
+  "changes": null,
+  "addressed": [],
+  "unresolved_questions": [],
+  "requires_review": true
+}
