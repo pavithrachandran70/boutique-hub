@@ -1,0 +1,24 @@
+I'll start by reading the story, code context, and project layout so I can implement PER-434 story 02-ui as specified.
+The story is a Go frontend change: regenerate proto, then badges, sold-out refusal, and tests. I’ll inspect the current handlers, templates, and proto next.
+`protoc` is missing from PATH, so I’ll look for a local copy and then apply the proto and handler changes.
+Go and `protoc` are not on PATH. I’ll install matching versions, then apply the proto and UI changes.
+Story 02-ui is implemented. Shoppers now see stock badges, sold-out products cannot be added, and `go test ./...` passed.
+
+**Behavior**
+- Stock 1–5 shows **Only N left** on home/search cards and the product page (AC-3).
+- Stock 0 shows **Sold out** and disables **Add To Cart** on the product page (AC-4).
+- A posted add for a sold-out product is refused with **This product is sold out**, and nothing is added (AC-5). Wishlist move uses the same refusal.
+- Stock above 5 shows no badge (AC-6).
+- Missing stock (older catalog) shows no badge and still allows add (AC-7).
+
+**Files changed**
+- `protos/demo.proto` — `optional int32 stock = 7`
+- `genproto/demo.pb.go` — regenerated (`Stock *int32`, `GetStock()`)
+- `handlers.go` — `stockInfoFor`, badges, sold-out guards
+- `templates/product_card.html`, `templates/product.html`
+- `static/styles/styles.css`
+- `handlers_test.go` — five tests covering AC-3 through AC-8
+
+`go test ./...` passed. I also ran this frontend against the Story 1 catalog: Mug showed “Only 3 left”, Salt & Pepper Shakers showed “Sold out” with a disabled button, a direct sold-out POST was refused, and Sunglasses (stock 20) still added. No browser tools were available, so that check was done with curl.PER-434 story 02-ui is done. The frontend now shows low-stock and sold-out badges, disables Add To Cart for sold-out products, and refuses sold-out adds.
+
+`go test ././...` passed. The earlier Go/`protoc` lookup and download jobs also finished successfully and were used to regenerate `genproto`.
