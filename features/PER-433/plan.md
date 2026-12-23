@@ -1,6 +1,6 @@
-# Plan — PER-433 (v1)
+# Plan — PER-433 (v2)
 
-- made from: ticket
+- made from: review feedback (plan_review)
 - source: LLM planner
 - needs plan review: yes
 - track hint: standard
@@ -8,17 +8,32 @@
 - delivery: delivery
 - PR fixes run automatically: pr_fix_minor, pr_fix_moderate (other PR comments go to a person)
 
-A frontend-only sort control on the home page of the ui repo, one story that needs a file-by-file design and changes no interface other code relies on, so story_with_design fits.
+A frontend-only change to the home page: a sort control, sorting, and a sort choice kept in the URL. It stays in one existing component with no contract changes, so story_with_design fits.
+
+## What changed
+
+No change to the plan. The only review feedback is missing because the PR comments could not be fetched, and nothing in the ticket calls for a different plan. All steps are still pending, so nothing needs a rerun.
+
+
+## Unresolved feedback (needs a person)
+
+- The review comments on hub PR 18 could not be retrieved (connection error to api.github.com). What changes did the reviewer ask for? Please retry the fetch or paste the comments so the plan can be revised.
+
+## Feedback that could not be retrieved
+
+- could not fetch review comments from hub PR 18: gh api --paginate repos/pavithrachandran70/boutique-hub/issues/18/comments failed: error connecting to api.github.com
+check your internet connection or https://githubstatus.com
+
 
 ## Steps
 
-1. [ ] **analyst (inline_story)** — Turns the ticket into one implementable story with acceptance criteria and tech notes.
-   - focus: Keep the scope inside the ui repo. Treat catalog as read-only context: it already returns every product with its USD price. Keep the acceptance criteria on the four sort orders, USD-based price sorting regardless of the selected currency, stable ordering for ties, the Featured fallback for an unknown or missing value, keyboard access with a visible label, and mobile and desktop layout. Do not add routes, proto changes or changes to other services.
-2. [ ] **designer (lld)** — The ticket asks for a file-by-file design because the work spans reading the sort value, sorting, rendering the control and keeping the choice across reloads.
-   - focus: Name the exact ui files and functions that change: where the sort value is read from the URL, where products are sorted, which template or partial renders the control, and how the selected option is preserved. Specify that price sorting uses the USD price before currency conversion and that the sort is stable so ties keep catalog order. Include the fallback to Featured for unknown or missing values.
-3. [ ] **test_architect (tests)** — The acceptance criteria list specific cases that should map to tests.
-   - focus: Map tests to each of the four orders, ties keeping catalog order, an unknown sort value, a missing sort value (the default), and price ordering that stays the same across selected currencies.
-4. [ ] **architect_gate (review)** _(auto)_ — Human approval of specs and this plan before Dev.
+1. [ ] **analyst (inline_story)** _(rerun)_ — Turns the ticket into one implementable story with acceptance criteria and tech notes.
+   - focus: Keep all nine acceptance criteria. Make explicit that price sorting uses the USD price, ties keep catalog order, and an unknown or missing sort value falls back to Featured with no error.
+2. [ ] **designer (lld)** _(rerun)_ — The work spans reading the sort value, sorting, rendering the control and keeping the choice in the URL, so the developer needs a file-by-file plan.
+   - focus: Cover where the sort value is read, where sorting happens, the template for the labelled and keyboard-accessible control, and the mobile and desktop styling. Keep the design to the ui repo, with no new routes and no proto changes.
+3. [ ] **test_architect (tests)** _(rerun)_ — The acceptance criteria name specific cases (four orders, ties, unknown value, default) that should map 1:1 to tests.
+   - focus: Map a test case to each of the four orders, ties keeping catalog order, an unknown sort value, and the default.
+4. [ ] **architect_gate (review)** _(auto)_ _(rerun)_ — Human approval of specs and this plan before Dev.
 5. [ ] **dev** _(auto)_ — Loop delivery.
 6. [ ] **pre_pr_qa** _(auto)_ — Loop delivery.
 7. [ ] **open_pr** _(auto)_ — Loop delivery.
