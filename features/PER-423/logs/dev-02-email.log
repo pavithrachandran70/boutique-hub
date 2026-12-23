@@ -1,0 +1,22 @@
+I'll start by reading the story, code context, and the Medusa backend skill so I can implement only what 02-email asks for.
+The BMAD scripts are out of scope here, so I’ll implement the story from the files it names. Next I’ll read the proto, template, and checkout contract so the new fields match.
+Checkout’s `OrderResult` matches the story: `gift_wrap_fee` is 6 and the promo fields are 7–9. I’ll copy that text, regenerate protobuf, and update the template and tests.
+Story 02-email is implemented. The confirmation email now prints the discount checkout sends, and orders without a discount still render as before.
+
+**What changed**
+- `protos/demo.proto`: `OrderResult` now includes checkout’s fields `gift_wrap_fee = 6`, `promo_code = 7`, `discount = 8`, and `promo_code_not_recognized = 9`. Names, types, and numbers match `checkout/protos/demo.proto`.
+- `demo_pb2.py` and `demo_pb2_grpc.py`: regenerated with `grpcio-tools==1.76.0` against `grpcio==1.76.0` and `protobuf==6.33.5`. Runtime requirements were left unchanged.
+- `templates/confirmation.html`: after the items table, a `HasField('discount')` block shows `Discount (<CODE>)` and the amount. Shipping lines are unchanged.
+- `test_confirmation_discount.py`: six template-render tests covering a valid code, a canonical lower-case code, an unknown code, no code, shipping, and an older checkout message.
+
+**Tests**
+`python -m pytest test_confirmation_discount.py` from the repo root: **6 passed**.
+
+`test_request_id.py` was not run. `grpcurl` is not installed, and the compose service `boutique-emailservice` is not running. The old JSON payload still parses against the extended proto, with `discount` unset.
+
+**Files changed**
+- `protos/demo.proto`
+- `demo_pb2.py`
+- `demo_pb2_grpc.py`
+- `templates/confirmation.html`
+- `test_confirmation_discount.py`
