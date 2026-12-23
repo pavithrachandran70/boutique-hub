@@ -1,0 +1,178 @@
+---
+schema_version: 1
+key: PER-429
+status: waiting_architect_review
+current_node: architect_gate
+track: standard
+involved_repos:
+- cart-service
+- ui
+context_repos:
+- catalog
+- checkout
+depends_on: []
+owner: pavc
+lease_until: '2026-12-25T06:08:38.808733+00:00'
+revision: 25
+hub_sha: null
+ticket_hash: 890f5c6cf1da6ab7
+jira_hash: 890f5c6cf1da6ab7
+tpm_approved: false
+specs_locked: false
+skills_lock:
+  bmad: 1cbcfa272fe65787c06a1fa164a901f46117cca7
+stories:
+- 01-cart-service
+- 02-ui
+child_ticket_keys: []
+critic_iterations: 2
+dev_retries: 0
+pr_revision_rounds: 0
+gate_rounds: {}
+pr_ids:
+  hub_plan: '14'
+  hub_arch: '16'
+  hub: '16'
+waiting_for: architect_review
+pending_merge_gate: null
+tokens_in: 566219
+tokens_out: 191119
+cost_anthropic_usd: 7.51019
+cursor_tokens_in: 0
+cursor_tokens_out: 0
+cursor_cache_read_tokens: 0
+cursor_cache_write_tokens: 0
+cost_cursor_usd: 0.0
+history:
+- node: triage
+  note: 'repo graph picked cart-service, ui; read for context: catalog, checkout'
+  at: '2026-12-23T05:58:55.677948+00:00'
+- node: intake
+  note: snapshot written
+  at: '2026-12-23T05:58:55.685224+00:00'
+- node: triage
+  note: llm classifier; repos from repo graph
+  at: '2026-12-23T05:58:57.055782+00:00'
+- node: planner
+  note: v1 source=llm loops=['feature_with_architecture', 'delivery', 'pr_fix_minor',
+    'pr_fix_moderate'] steps=['analyst', 'architect', 'scrum_master', 'designer',
+    'test_architect', 'critic'] skipped=['tpm_gate']
+  at: '2026-12-23T05:59:05.385232+00:00'
+- node: plan_review
+  note: awaiting human hub PR approval (plan)
+  at: '2026-12-23T05:59:14.483293+00:00'
+- node: plan_review
+  note: approved via hub PR (reconcile)
+  at: '2026-12-23T06:08:38.794769+00:00'
+- node: plan_review
+  note: "forge unlocked plan_review \u2192 resume"
+  at: '2026-12-23T06:08:38.808769+00:00'
+- node: analyst
+  note: wrote requirements.md
+  at: '2026-12-23T06:09:26.576095+00:00'
+- node: analyst
+  note: proposed_tickets=2
+  at: '2026-12-23T06:09:34.102510+00:00'
+- node: architect
+  note: wrote hld.md
+  at: '2026-12-23T06:12:18.764606+00:00'
+- node: architect
+  note: specs=['PER-429-1', 'PER-429-2']
+  at: '2026-12-23T06:15:14.727888+00:00'
+- node: scrum_master
+  note: stories=['01-cart-service', '02-ui']
+  at: '2026-12-23T06:16:11.537408+00:00'
+- node: designer
+  note: lld updated
+  at: '2026-12-23T06:23:26.087095+00:00'
+- node: test_architect
+  note: tests appended
+  at: '2026-12-23T06:26:50.636932+00:00'
+- node: merge_pack
+  note: merged 2 ticket(s)
+  at: '2026-12-23T06:26:50.645601+00:00'
+- node: critic
+  note: 'code checks found 15: This calls `ListAsync` with 2 argument(s), but the
+    same story declares it with 1; This calls `ListAsync` with 2 argument(s), but
+    the same story declares it with 1; This calls `ListAsync` with 2 argument(s),
+    but the same story declares it with 1; This calls `ListAsync` with 2 argument(s),
+    but the same story declares it with 1; This calls `ListAsync` with 2 argument(s),
+    but the same story declares it with 1; This calls `ListAsync` with 2 argument(s),
+    but the same story declares it with 1; This calls `ListAsync` with 2 argument(s),
+    but the same story declares it with 1; This calls `ListAsync` with 2 argument(s),
+    but the same story declares it with 1; This calls `ListAsync` with 2 argument(s),
+    but the same story declares it with 1; This calls `ListAsync` with 2 argument(s),
+    but the same story declares it with 1; This calls `ListAsync` with 2 argument(s),
+    but the same story declares it with 1; This calls `ListAsync` with 2 argument(s),
+    but the same story declares it with 1; This calls `ListAsync` with 2 argument(s),
+    but the same story declares it with 1; This calls `ListAsync` with 2 argument(s),
+    but the same story declares it with 1; This calls `ListAsync` with 2 argument(s),
+    but the same story declares it with 1'
+  at: '2026-12-23T06:28:11.733004+00:00'
+- node: critic
+  note: 'decided C1: `ListAsync(CartServiceClient c, string user)` in `tests/WishlistTests.cs`
+    is a private test helper, not the `IWishlistStore.ListAsync(string userId)` interface
+    method. I renamed the helper to `ListIdsAsync` so the two no longer share a name.
+    Its 2-parameter signature and every call site now agree, and the store interface
+    is unchanged.'
+  at: '2026-12-23T06:28:51.082859+00:00'
+- node: critic
+  note: 'decided C2: Same decision as C1. Every call site of the helper now uses `ListIdsAsync`.'
+  at: '2026-12-23T06:28:51.082918+00:00'
+- node: critic
+  note: 'decided C3: Same decision as C1.'
+  at: '2026-12-23T06:28:51.082934+00:00'
+- node: critic
+  note: 'decided C4: Same decision as C1.'
+  at: '2026-12-23T06:28:51.082946+00:00'
+- node: critic
+  note: 'decided C5: Same decision as C1.'
+  at: '2026-12-23T06:28:51.082958+00:00'
+- node: critic
+  note: 'decided C6: Same decision as C1.'
+  at: '2026-12-23T06:28:51.082970+00:00'
+- node: critic
+  note: 'decided C7: Same decision as C1.'
+  at: '2026-12-23T06:28:51.082979+00:00'
+- node: critic
+  note: 'decided C8: Same decision as C1.'
+  at: '2026-12-23T06:28:51.082989+00:00'
+- node: critic
+  note: 'decided C9: Same decision as C1.'
+  at: '2026-12-23T06:28:51.082999+00:00'
+- node: critic
+  note: 'decided C10: Same decision as C1.'
+  at: '2026-12-23T06:28:51.083009+00:00'
+- node: critic
+  note: 'decided C11: Same decision as C1.'
+  at: '2026-12-23T06:28:51.083017+00:00'
+- node: critic
+  note: 'decided C12: Same decision as C1.'
+  at: '2026-12-23T06:28:51.083029+00:00'
+- node: critic
+  note: 'decided C13: Same decision as C1.'
+  at: '2026-12-23T06:28:51.083038+00:00'
+- node: critic
+  note: 'decided C14: Same decision as C1.'
+  at: '2026-12-23T06:28:51.083048+00:00'
+- node: critic
+  note: 'decided C15: Same decision as C1.'
+  at: '2026-12-23T06:28:51.083057+00:00'
+- node: critic
+  note: 'fix of stories/01-cart-service.md: 1 name(s) still used elsewhere; the re-check
+    sees them'
+  at: '2026-12-23T06:28:51.183514+00:00'
+- node: critic
+  note: repaired ['stories/01-cart-service.md'] iter=1
+  at: '2026-12-23T06:28:51.191919+00:00'
+- node: critic
+  note: pass iter=2
+  at: '2026-12-23T06:29:10.988886+00:00'
+- node: architect_gate
+  note: awaiting human hub PR approval
+  at: '2026-12-23T06:29:20.092867+00:00'
+---
+
+# Feature state
+
+See frontmatter for machine-readable fields.

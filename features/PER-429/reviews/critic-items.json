@@ -1,0 +1,589 @@
+{
+  "items": [
+    {
+      "id": "C1",
+      "file": "stories/01-cart-service.md",
+      "section": "## Tests",
+      "quote": "private static async Task<List<string>> ListAsync(CartServiceClient c, string user)",
+      "match": [
+        [
+          "stories/01-cart-service.md",
+          "## File plan \u203a ### `src/cartstore/IWishlistStore.cs` (new)"
+        ]
+      ],
+      "problem": "This calls `ListAsync` with 2 argument(s), but the same story declares it with 1: `Task<IReadOnlyList<string>> ListAsync(string userId);`.",
+      "change": "Make the call and the declaration of `ListAsync` agree on its parameters.",
+      "status": "fixed",
+      "reason": "confirmed in round 2",
+      "round": 1,
+      "decision": "`ListAsync(CartServiceClient c, string user)` in `tests/WishlistTests.cs` is a private test helper, not the `IWishlistStore.ListAsync(string userId)` interface method. I renamed the helper to `ListIdsAsync` so the two no longer share a name. Its 2-parameter signature and every call site now agree, and the store interface is unchanged.",
+      "severity": "blocking",
+      "code_claim": true,
+      "quote_not_found": false,
+      "blocks_because": "Dev would write code that does not compile: the call does not match the method the same story declares.",
+      "disputed": "",
+      "earlier": "",
+      "for_person": "",
+      "found_by_code": true,
+      "trail": [
+        "round 1: raised (blocking)",
+        "round 1: the fixer decided: `ListAsync(CartServiceClient c, string user)` in `tests/WishlistTests.cs` is a private test helper, not the `IWishlistStore.ListAsync(string userId)` interface method. I renamed the helper to `ListIdsAsync` so the two no longer share a name. Its 2-parameter signature and every call site now agree, and the store interface is unchanged.",
+        "round 1: unchecked: fixed in `stories/01-cart-service.md`, not checked yet",
+        "round 2: fixed: confirmed in round 2"
+      ],
+      "fix_rounds": [
+        1
+      ],
+      "pr_comment": "",
+      "pr_path": "",
+      "pr_line": 0,
+      "pr_seen": []
+    },
+    {
+      "id": "C2",
+      "file": "stories/01-cart-service.md",
+      "section": "## Tests",
+      "quote": "foreach (var id in await ListAsync(c, user))",
+      "match": [
+        [
+          "stories/01-cart-service.md",
+          "## File plan \u203a ### `src/cartstore/IWishlistStore.cs` (new)"
+        ]
+      ],
+      "problem": "This calls `ListAsync` with 2 argument(s), but the same story declares it with 1: `Task<IReadOnlyList<string>> ListAsync(string userId);`.",
+      "change": "Make the call and the declaration of `ListAsync` agree on its parameters.",
+      "status": "fixed",
+      "reason": "confirmed in round 2",
+      "round": 1,
+      "decision": "Same decision as C1. Every call site of the helper now uses `ListIdsAsync`.",
+      "severity": "blocking",
+      "code_claim": true,
+      "quote_not_found": false,
+      "blocks_because": "Dev would write code that does not compile: the call does not match the method the same story declares.",
+      "disputed": "",
+      "earlier": "",
+      "for_person": "",
+      "found_by_code": true,
+      "trail": [
+        "round 1: raised (blocking)",
+        "round 1: the fixer decided: Same decision as C1. Every call site of the helper now uses `ListIdsAsync`.",
+        "round 1: unchecked: fixed in `stories/01-cart-service.md`, not checked yet",
+        "round 2: fixed: confirmed in round 2"
+      ],
+      "fix_rounds": [
+        1
+      ],
+      "pr_comment": "",
+      "pr_path": "",
+      "pr_line": 0,
+      "pr_seen": []
+    },
+    {
+      "id": "C3",
+      "file": "stories/01-cart-service.md",
+      "section": "## Tests",
+      "quote": "Assert.Equal(new List<string> { \"P1\" }, await ListAsync(client, user));",
+      "match": [
+        [
+          "stories/01-cart-service.md",
+          "## File plan \u203a ### `src/cartstore/IWishlistStore.cs` (new)"
+        ]
+      ],
+      "problem": "This calls `ListAsync` with 2 argument(s), but the same story declares it with 1: `Task<IReadOnlyList<string>> ListAsync(string userId);`.",
+      "change": "Make the call and the declaration of `ListAsync` agree on its parameters.",
+      "status": "fixed",
+      "reason": "confirmed in round 2",
+      "round": 1,
+      "decision": "Same decision as C1.",
+      "severity": "blocking",
+      "code_claim": true,
+      "quote_not_found": false,
+      "blocks_because": "Dev would write code that does not compile: the call does not match the method the same story declares.",
+      "disputed": "",
+      "earlier": "",
+      "for_person": "",
+      "found_by_code": true,
+      "trail": [
+        "round 1: raised (blocking)",
+        "round 1: the fixer decided: Same decision as C1.",
+        "round 1: unchecked: fixed in `stories/01-cart-service.md`, not checked yet",
+        "round 2: fixed: confirmed in round 2"
+      ],
+      "fix_rounds": [
+        1
+      ],
+      "pr_comment": "",
+      "pr_path": "",
+      "pr_line": 0,
+      "pr_seen": []
+    },
+    {
+      "id": "C4",
+      "file": "stories/01-cart-service.md",
+      "section": "## Tests",
+      "quote": "Assert.Equal(new List<string> { \"P2\" }, await ListAsync(client, user));",
+      "match": [
+        [
+          "stories/01-cart-service.md",
+          "## File plan \u203a ### `src/cartstore/IWishlistStore.cs` (new)"
+        ]
+      ],
+      "problem": "This calls `ListAsync` with 2 argument(s), but the same story declares it with 1: `Task<IReadOnlyList<string>> ListAsync(string userId);`.",
+      "change": "Make the call and the declaration of `ListAsync` agree on its parameters.",
+      "status": "fixed",
+      "reason": "confirmed in round 2",
+      "round": 1,
+      "decision": "Same decision as C1.",
+      "severity": "blocking",
+      "code_claim": true,
+      "quote_not_found": false,
+      "blocks_because": "Dev would write code that does not compile: the call does not match the method the same story declares.",
+      "disputed": "",
+      "earlier": "",
+      "for_person": "",
+      "found_by_code": true,
+      "trail": [
+        "round 1: raised (blocking)",
+        "round 1: the fixer decided: Same decision as C1.",
+        "round 1: unchecked: fixed in `stories/01-cart-service.md`, not checked yet",
+        "round 2: fixed: confirmed in round 2"
+      ],
+      "fix_rounds": [
+        1
+      ],
+      "pr_comment": "",
+      "pr_path": "",
+      "pr_line": 0,
+      "pr_seen": []
+    },
+    {
+      "id": "C5",
+      "file": "stories/01-cart-service.md",
+      "section": "## Tests",
+      "quote": "Assert.Equal(new List<string> { \"C\", \"B\", \"A\" }, await ListAsync(client, user));",
+      "match": [
+        [
+          "stories/01-cart-service.md",
+          "## File plan \u203a ### `src/cartstore/IWishlistStore.cs` (new)"
+        ]
+      ],
+      "problem": "This calls `ListAsync` with 2 argument(s), but the same story declares it with 1: `Task<IReadOnlyList<string>> ListAsync(string userId);`.",
+      "change": "Make the call and the declaration of `ListAsync` agree on its parameters.",
+      "status": "fixed",
+      "reason": "confirmed in round 2",
+      "round": 1,
+      "decision": "Same decision as C1.",
+      "severity": "blocking",
+      "code_claim": true,
+      "quote_not_found": false,
+      "blocks_because": "Dev would write code that does not compile: the call does not match the method the same story declares.",
+      "disputed": "",
+      "earlier": "",
+      "for_person": "",
+      "found_by_code": true,
+      "trail": [
+        "round 1: raised (blocking)",
+        "round 1: the fixer decided: Same decision as C1.",
+        "round 1: unchecked: fixed in `stories/01-cart-service.md`, not checked yet",
+        "round 2: fixed: confirmed in round 2"
+      ],
+      "fix_rounds": [
+        1
+      ],
+      "pr_comment": "",
+      "pr_path": "",
+      "pr_line": 0,
+      "pr_seen": []
+    },
+    {
+      "id": "C6",
+      "file": "stories/01-cart-service.md",
+      "section": "## Tests",
+      "quote": "Assert.Equal(new List<string> { \"B\", \"C\", \"A\" }, await ListAsync(client, user));",
+      "match": [
+        [
+          "stories/01-cart-service.md",
+          "## File plan \u203a ### `src/cartstore/IWishlistStore.cs` (new)"
+        ]
+      ],
+      "problem": "This calls `ListAsync` with 2 argument(s), but the same story declares it with 1: `Task<IReadOnlyList<string>> ListAsync(string userId);`.",
+      "change": "Make the call and the declaration of `ListAsync` agree on its parameters.",
+      "status": "fixed",
+      "reason": "confirmed in round 2",
+      "round": 1,
+      "decision": "Same decision as C1.",
+      "severity": "blocking",
+      "code_claim": true,
+      "quote_not_found": false,
+      "blocks_because": "Dev would write code that does not compile: the call does not match the method the same story declares.",
+      "disputed": "",
+      "earlier": "",
+      "for_person": "",
+      "found_by_code": true,
+      "trail": [
+        "round 1: raised (blocking)",
+        "round 1: the fixer decided: Same decision as C1.",
+        "round 1: unchecked: fixed in `stories/01-cart-service.md`, not checked yet",
+        "round 2: fixed: confirmed in round 2"
+      ],
+      "fix_rounds": [
+        1
+      ],
+      "pr_comment": "",
+      "pr_path": "",
+      "pr_line": 0,
+      "pr_seen": []
+    },
+    {
+      "id": "C7",
+      "file": "stories/01-cart-service.md",
+      "section": "## Tests",
+      "quote": "var before = await ListAsync(client, user);",
+      "match": [
+        [
+          "stories/01-cart-service.md",
+          "## File plan \u203a ### `src/cartstore/IWishlistStore.cs` (new)"
+        ]
+      ],
+      "problem": "This calls `ListAsync` with 2 argument(s), but the same story declares it with 1: `Task<IReadOnlyList<string>> ListAsync(string userId);`.",
+      "change": "Make the call and the declaration of `ListAsync` agree on its parameters.",
+      "status": "fixed",
+      "reason": "confirmed in round 2",
+      "round": 1,
+      "decision": "Same decision as C1.",
+      "severity": "blocking",
+      "code_claim": true,
+      "quote_not_found": false,
+      "blocks_because": "Dev would write code that does not compile: the call does not match the method the same story declares.",
+      "disputed": "",
+      "earlier": "",
+      "for_person": "",
+      "found_by_code": true,
+      "trail": [
+        "round 1: raised (blocking)",
+        "round 1: the fixer decided: Same decision as C1.",
+        "round 1: unchecked: fixed in `stories/01-cart-service.md`, not checked yet",
+        "round 2: fixed: confirmed in round 2"
+      ],
+      "fix_rounds": [
+        1
+      ],
+      "pr_comment": "",
+      "pr_path": "",
+      "pr_line": 0,
+      "pr_seen": []
+    },
+    {
+      "id": "C8",
+      "file": "stories/01-cart-service.md",
+      "section": "## Tests",
+      "quote": "var after = await ListAsync(client, user);",
+      "match": [
+        [
+          "stories/01-cart-service.md",
+          "## File plan \u203a ### `src/cartstore/IWishlistStore.cs` (new)"
+        ]
+      ],
+      "problem": "This calls `ListAsync` with 2 argument(s), but the same story declares it with 1: `Task<IReadOnlyList<string>> ListAsync(string userId);`.",
+      "change": "Make the call and the declaration of `ListAsync` agree on its parameters.",
+      "status": "fixed",
+      "reason": "confirmed in round 2",
+      "round": 1,
+      "decision": "Same decision as C1.",
+      "severity": "blocking",
+      "code_claim": true,
+      "quote_not_found": false,
+      "blocks_because": "Dev would write code that does not compile: the call does not match the method the same story declares.",
+      "disputed": "",
+      "earlier": "",
+      "for_person": "",
+      "found_by_code": true,
+      "trail": [
+        "round 1: raised (blocking)",
+        "round 1: the fixer decided: Same decision as C1.",
+        "round 1: unchecked: fixed in `stories/01-cart-service.md`, not checked yet",
+        "round 2: fixed: confirmed in round 2"
+      ],
+      "fix_rounds": [
+        1
+      ],
+      "pr_comment": "",
+      "pr_path": "",
+      "pr_line": 0,
+      "pr_seen": []
+    },
+    {
+      "id": "C9",
+      "file": "stories/01-cart-service.md",
+      "section": "## Tests",
+      "quote": "Assert.Equal(before, await ListAsync(client, user));",
+      "match": [
+        [
+          "stories/01-cart-service.md",
+          "## File plan \u203a ### `src/cartstore/IWishlistStore.cs` (new)"
+        ]
+      ],
+      "problem": "This calls `ListAsync` with 2 argument(s), but the same story declares it with 1: `Task<IReadOnlyList<string>> ListAsync(string userId);`.",
+      "change": "Make the call and the declaration of `ListAsync` agree on its parameters.",
+      "status": "fixed",
+      "reason": "confirmed in round 2",
+      "round": 1,
+      "decision": "Same decision as C1.",
+      "severity": "blocking",
+      "code_claim": true,
+      "quote_not_found": false,
+      "blocks_because": "Dev would write code that does not compile: the call does not match the method the same story declares.",
+      "disputed": "",
+      "earlier": "",
+      "for_person": "",
+      "found_by_code": true,
+      "trail": [
+        "round 1: raised (blocking)",
+        "round 1: the fixer decided: Same decision as C1.",
+        "round 1: unchecked: fixed in `stories/01-cart-service.md`, not checked yet",
+        "round 2: fixed: confirmed in round 2"
+      ],
+      "fix_rounds": [
+        1
+      ],
+      "pr_comment": "",
+      "pr_path": "",
+      "pr_line": 0,
+      "pr_seen": []
+    },
+    {
+      "id": "C10",
+      "file": "stories/01-cart-service.md",
+      "section": "## Tests",
+      "quote": "Assert.Equal(new List<string> { \"B\", \"A\" }, await ListAsync(client, user));",
+      "match": [
+        [
+          "stories/01-cart-service.md",
+          "## File plan \u203a ### `src/cartstore/IWishlistStore.cs` (new)"
+        ]
+      ],
+      "problem": "This calls `ListAsync` with 2 argument(s), but the same story declares it with 1: `Task<IReadOnlyList<string>> ListAsync(string userId);`.",
+      "change": "Make the call and the declaration of `ListAsync` agree on its parameters.",
+      "status": "fixed",
+      "reason": "confirmed in round 2",
+      "round": 1,
+      "decision": "Same decision as C1.",
+      "severity": "blocking",
+      "code_claim": true,
+      "quote_not_found": false,
+      "blocks_because": "Dev would write code that does not compile: the call does not match the method the same story declares.",
+      "disputed": "",
+      "earlier": "",
+      "for_person": "",
+      "found_by_code": true,
+      "trail": [
+        "round 1: raised (blocking)",
+        "round 1: the fixer decided: Same decision as C1.",
+        "round 1: unchecked: fixed in `stories/01-cart-service.md`, not checked yet",
+        "round 2: fixed: confirmed in round 2"
+      ],
+      "fix_rounds": [
+        1
+      ],
+      "pr_comment": "",
+      "pr_path": "",
+      "pr_line": 0,
+      "pr_seen": []
+    },
+    {
+      "id": "C11",
+      "file": "stories/01-cart-service.md",
+      "section": "## Tests",
+      "quote": "Assert.Equal(new List<string> { \"WISH_ONLY\" }, await ListAsync(client, user));",
+      "match": [
+        [
+          "stories/01-cart-service.md",
+          "## File plan \u203a ### `src/cartstore/IWishlistStore.cs` (new)"
+        ]
+      ],
+      "problem": "This calls `ListAsync` with 2 argument(s), but the same story declares it with 1: `Task<IReadOnlyList<string>> ListAsync(string userId);`.",
+      "change": "Make the call and the declaration of `ListAsync` agree on its parameters.",
+      "status": "fixed",
+      "reason": "confirmed in round 2",
+      "round": 1,
+      "decision": "Same decision as C1.",
+      "severity": "blocking",
+      "code_claim": true,
+      "quote_not_found": false,
+      "blocks_because": "Dev would write code that does not compile: the call does not match the method the same story declares.",
+      "disputed": "",
+      "earlier": "",
+      "for_person": "",
+      "found_by_code": true,
+      "trail": [
+        "round 1: raised (blocking)",
+        "round 1: the fixer decided: Same decision as C1.",
+        "round 1: unchecked: fixed in `stories/01-cart-service.md`, not checked yet",
+        "round 2: fixed: confirmed in round 2"
+      ],
+      "fix_rounds": [
+        1
+      ],
+      "pr_comment": "",
+      "pr_path": "",
+      "pr_line": 0,
+      "pr_seen": []
+    },
+    {
+      "id": "C12",
+      "file": "stories/01-cart-service.md",
+      "section": "## Tests",
+      "quote": "Assert.Equal(new List<string> { \"B\", \"A\" }, await ListAsync(client2, user));",
+      "match": [
+        [
+          "stories/01-cart-service.md",
+          "## File plan \u203a ### `src/cartstore/IWishlistStore.cs` (new)"
+        ]
+      ],
+      "problem": "This calls `ListAsync` with 2 argument(s), but the same story declares it with 1: `Task<IReadOnlyList<string>> ListAsync(string userId);`.",
+      "change": "Make the call and the declaration of `ListAsync` agree on its parameters.",
+      "status": "fixed",
+      "reason": "confirmed in round 2",
+      "round": 1,
+      "decision": "Same decision as C1.",
+      "severity": "blocking",
+      "code_claim": true,
+      "quote_not_found": false,
+      "blocks_because": "Dev would write code that does not compile: the call does not match the method the same story declares.",
+      "disputed": "",
+      "earlier": "",
+      "for_person": "",
+      "found_by_code": true,
+      "trail": [
+        "round 1: raised (blocking)",
+        "round 1: the fixer decided: Same decision as C1.",
+        "round 1: unchecked: fixed in `stories/01-cart-service.md`, not checked yet",
+        "round 2: fixed: confirmed in round 2"
+      ],
+      "fix_rounds": [
+        1
+      ],
+      "pr_comment": "",
+      "pr_path": "",
+      "pr_line": 0,
+      "pr_seen": []
+    },
+    {
+      "id": "C13",
+      "file": "stories/01-cart-service.md",
+      "section": "## Tests",
+      "quote": "var listNoUser = await Assert.ThrowsAsync<RpcException>(() => ListAsync(client, \"\"));",
+      "match": [
+        [
+          "stories/01-cart-service.md",
+          "## File plan \u203a ### `src/cartstore/IWishlistStore.cs` (new)"
+        ]
+      ],
+      "problem": "This calls `ListAsync` with 2 argument(s), but the same story declares it with 1: `Task<IReadOnlyList<string>> ListAsync(string userId);`.",
+      "change": "Make the call and the declaration of `ListAsync` agree on its parameters.",
+      "status": "fixed",
+      "reason": "confirmed in round 2",
+      "round": 1,
+      "decision": "Same decision as C1.",
+      "severity": "blocking",
+      "code_claim": true,
+      "quote_not_found": false,
+      "blocks_because": "Dev would write code that does not compile: the call does not match the method the same story declares.",
+      "disputed": "",
+      "earlier": "",
+      "for_person": "",
+      "found_by_code": true,
+      "trail": [
+        "round 1: raised (blocking)",
+        "round 1: the fixer decided: Same decision as C1.",
+        "round 1: unchecked: fixed in `stories/01-cart-service.md`, not checked yet",
+        "round 2: fixed: confirmed in round 2"
+      ],
+      "fix_rounds": [
+        1
+      ],
+      "pr_comment": "",
+      "pr_path": "",
+      "pr_line": 0,
+      "pr_seen": []
+    },
+    {
+      "id": "C14",
+      "file": "stories/01-cart-service.md",
+      "section": "## Tests",
+      "quote": "Assert.Empty(await ListAsync(client, Guid.NewGuid().ToString()));",
+      "match": [
+        [
+          "stories/01-cart-service.md",
+          "## File plan \u203a ### `src/cartstore/IWishlistStore.cs` (new)"
+        ]
+      ],
+      "problem": "This calls `ListAsync` with 2 argument(s), but the same story declares it with 1: `Task<IReadOnlyList<string>> ListAsync(string userId);`.",
+      "change": "Make the call and the declaration of `ListAsync` agree on its parameters.",
+      "status": "fixed",
+      "reason": "confirmed in round 2",
+      "round": 1,
+      "decision": "Same decision as C1.",
+      "severity": "blocking",
+      "code_claim": true,
+      "quote_not_found": false,
+      "blocks_because": "Dev would write code that does not compile: the call does not match the method the same story declares.",
+      "disputed": "",
+      "earlier": "",
+      "for_person": "",
+      "found_by_code": true,
+      "trail": [
+        "round 1: raised (blocking)",
+        "round 1: the fixer decided: Same decision as C1.",
+        "round 1: unchecked: fixed in `stories/01-cart-service.md`, not checked yet",
+        "round 2: fixed: confirmed in round 2"
+      ],
+      "fix_rounds": [
+        1
+      ],
+      "pr_comment": "",
+      "pr_path": "",
+      "pr_line": 0,
+      "pr_seen": []
+    },
+    {
+      "id": "C15",
+      "file": "stories/01-cart-service.md",
+      "section": "## Tests",
+      "quote": "var list = await Assert.ThrowsAsync<RpcException>(() => ListAsync(client, user));",
+      "match": [
+        [
+          "stories/01-cart-service.md",
+          "## File plan \u203a ### `src/cartstore/IWishlistStore.cs` (new)"
+        ]
+      ],
+      "problem": "This calls `ListAsync` with 2 argument(s), but the same story declares it with 1: `Task<IReadOnlyList<string>> ListAsync(string userId);`.",
+      "change": "Make the call and the declaration of `ListAsync` agree on its parameters.",
+      "status": "fixed",
+      "reason": "confirmed in round 2",
+      "round": 1,
+      "decision": "Same decision as C1.",
+      "severity": "blocking",
+      "code_claim": true,
+      "quote_not_found": false,
+      "blocks_because": "Dev would write code that does not compile: the call does not match the method the same story declares.",
+      "disputed": "",
+      "earlier": "",
+      "for_person": "",
+      "found_by_code": true,
+      "trail": [
+        "round 1: raised (blocking)",
+        "round 1: the fixer decided: Same decision as C1.",
+        "round 1: unchecked: fixed in `stories/01-cart-service.md`, not checked yet",
+        "round 2: fixed: confirmed in round 2"
+      ],
+      "fix_rounds": [
+        1
+      ],
+      "pr_comment": "",
+      "pr_path": "",
+      "pr_line": 0,
+      "pr_seen": []
+    }
+  ]
+}

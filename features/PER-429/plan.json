@@ -1,0 +1,167 @@
+{
+  "schema_version": 1,
+  "key": "PER-429",
+  "source": "llm",
+  "summary": "A wishlist feature across cart-service and ui that adds new gRPC methods, a new stored per-session wishlist in Redis and a new contract with the frontend, so it needs an HLD, stories and a cross-document check.",
+  "track_hint": "standard",
+  "loop": "feature_with_architecture",
+  "delivery": "delivery",
+  "pr_fix": [
+    "pr_fix_minor",
+    "pr_fix_moderate"
+  ],
+  "loops": [
+    "feature_with_architecture",
+    "delivery",
+    "pr_fix_minor",
+    "pr_fix_moderate"
+  ],
+  "steps": [
+    {
+      "node": "analyst",
+      "activity": "requirements",
+      "why": "The ticket's acceptance criteria must become testable Given/When/Then requirements across two repos.",
+      "instructions": "Cover the heart button, header count, Wishlist page, Move to cart, the 50-item limit, separation from the cart, persistence across restarts, and the degraded cases (catalog missing a product, cart service down). Keep sharing across devices and notifications out of scope.",
+      "auto": false,
+      "status": "done",
+      "rerun": false
+    },
+    {
+      "node": "architect",
+      "activity": "hld",
+      "why": "New gRPC methods, a new Redis-backed store and a new frontend contract need a design that keeps existing cart callers working.",
+      "instructions": "Define the backward-compatible proto additions on CartService, the Redis data model for the wishlist (separate from the cart, newest-first order, 50-item cap, idempotent add), and the frontend-to-cart-service contract. Specify failure behavior when the cart service is down and when the catalog no longer returns a product. Note that checkout and catalog are read-only context, and that EmptyCart and PlaceOrder must not touch the wishlist.",
+      "auto": false,
+      "status": "done",
+      "rerun": false
+    },
+    {
+      "node": "scrum_master",
+      "activity": "breakdown",
+      "why": "The work splits into separately implementable stories for cart-service and ui.",
+      "instructions": "Order the stories so the cart-service proto and storage come before the frontend work that uses them.",
+      "auto": false,
+      "status": "done",
+      "rerun": false
+    },
+    {
+      "node": "designer",
+      "activity": "lld",
+      "why": "Each story needs a concrete file plan across the cart-service and frontend code before coding.",
+      "instructions": "Plan the changes to the proto, the Redis storage layer and gRPC handlers in cart-service, and the heart button, header link, Wishlist page and Move to cart flow in the ui.",
+      "auto": false,
+      "status": "done",
+      "rerun": false
+    },
+    {
+      "node": "test_architect",
+      "activity": "tests",
+      "why": "The acceptance criteria list specific cases for both repos that should map to tests.",
+      "instructions": "Map the cart-service tests (add, remove, list order, 50-item limit, duplicate add) and the frontend tests (heart state, Wishlist page, Move to cart, cart service down) to the acceptance criteria.",
+      "auto": false,
+      "status": "done",
+      "rerun": false
+    },
+    {
+      "node": "merge_pack",
+      "activity": "pack",
+      "why": "Loop feature_with_architecture: Deterministic merged_plan.md from ordered specs and story summaries.",
+      "instructions": "",
+      "auto": true,
+      "status": "done",
+      "rerun": false
+    },
+    {
+      "node": "critic",
+      "activity": "consistency_check",
+      "why": "Requirements, HLD, stories and tests across two repos must agree, especially on the proto contract.",
+      "instructions": "",
+      "auto": false,
+      "status": "done",
+      "rerun": false
+    },
+    {
+      "node": "architect_gate",
+      "activity": "review",
+      "why": "Human approval of specs and this plan before Dev.",
+      "instructions": "",
+      "auto": true,
+      "status": "pending",
+      "rerun": false
+    },
+    {
+      "node": "dev",
+      "activity": null,
+      "why": "Loop delivery.",
+      "instructions": "",
+      "auto": true,
+      "status": "pending",
+      "rerun": false
+    },
+    {
+      "node": "pre_pr_qa",
+      "activity": null,
+      "why": "Loop delivery.",
+      "instructions": "",
+      "auto": true,
+      "status": "pending",
+      "rerun": false
+    },
+    {
+      "node": "open_pr",
+      "activity": null,
+      "why": "Loop delivery.",
+      "instructions": "",
+      "auto": true,
+      "status": "pending",
+      "rerun": false
+    },
+    {
+      "node": "pr_review",
+      "activity": null,
+      "why": "Loop delivery.",
+      "instructions": "",
+      "auto": true,
+      "status": "pending",
+      "rerun": false
+    },
+    {
+      "node": "merge",
+      "activity": null,
+      "why": "Loop delivery.",
+      "instructions": "",
+      "auto": true,
+      "status": "pending",
+      "rerun": false
+    }
+  ],
+  "skipped": [
+    {
+      "node": "tpm_gate",
+      "why": "The ticket states scope, acceptance criteria and out-of-scope items clearly, so no extra product sign-off is needed."
+    }
+  ],
+  "suggested_roles": [],
+  "suggested_loops": [],
+  "checks": [
+    {
+      "line": "N1",
+      "applies": false,
+      "why": "The work is not one story in one component with unchanged interfaces: it adds new gRPC methods and a stored wishlist, spans cart-service and ui, and so needs architecture.",
+      "feedback_id": ""
+    }
+  ],
+  "notes": [],
+  "created_at": "2026-12-23T05:59:05.383451+00:00",
+  "version": 1,
+  "trigger": "ticket",
+  "gate": null,
+  "feedback": [],
+  "feedback_errors": [],
+  "seen_feedback_ids": [],
+  "change_summary": "",
+  "changes": null,
+  "addressed": [],
+  "unresolved_questions": [],
+  "requires_review": true
+}
