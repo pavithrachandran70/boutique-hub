@@ -24,7 +24,7 @@ A wishlist feature across cart-service and ui that adds new gRPC methods, a new 
    - focus: Map the cart-service tests (add, remove, list order, 50-item limit, duplicate add) and the frontend tests (heart state, Wishlist page, Move to cart, cart service down) to the acceptance criteria.
 6. [x] **merge_pack (pack)** _(auto)_ — Loop feature_with_architecture: Deterministic merged_plan.md from ordered specs and story summaries.
 7. [x] **critic (consistency_check)** — Requirements, HLD, stories and tests across two repos must agree, especially on the proto contract.
-8. [ ] **architect_gate (review)** _(auto)_ — Human approval of specs and this plan before Dev.
+8. [x] **architect_gate (review)** _(auto)_ — Human approval of specs and this plan before Dev.
 9. [ ] **dev** _(auto)_ — Loop delivery.
 10. [ ] **pre_pr_qa** _(auto)_ — Loop delivery.
 11. [ ] **open_pr** _(auto)_ — Loop delivery.
