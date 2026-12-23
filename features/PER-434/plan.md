@@ -12,18 +12,18 @@ A cross-repo change (catalog and ui) that adds a stock field to the Product gRPC
 
 ## Steps
 
-1. [ ] **analyst (requirements)** — Turn the ticket's behavior and acceptance criteria into Given/When/Then requirements covering both repos.
+1. [x] **analyst (requirements)** — Turn the ticket's behavior and acceptance criteria into Given/When/Then requirements covering both repos.
    - focus: Cover each stock case (1-5 'Only N left', 0 'Sold out' with the button disabled, above 5 no badge, missing stock value) and the refused add with 'This product is sold out'. Keep stock decrement on order and restocking or admin pages out of scope.
-2. [ ] **architect (hld)** — The Product message gains a stock field, and the catalog now stores stock, so the contract and data need a design.
+2. [x] **architect (hld)** — The Product message gains a stock field, and the catalog now stores stock, so the contract and data need a design.
    - focus: Specify the backward-compatible stock field on the Product message, where the catalog keeps stock and its seed values (20, Mug 3, Salt & Pepper Shakers 0), and how the frontend treats an absent stock value. Note the impact on recommendation-service and checkout, which only read the catalog (no code changes).
-3. [ ] **scrum_master (breakdown)** — The work splits into a catalog story and a frontend story that developers pick up separately.
+3. [x] **scrum_master (breakdown)** — The work splits into a catalog story and a frontend story that developers pick up separately.
    - focus: Order the catalog contract and stock story before the frontend badge, disabled button and refused-add story.
-4. [ ] **designer (lld)** — Each story needs a file plan before coding in two existing codebases.
+4. [x] **designer (lld)** — Each story needs a file plan before coding in two existing codebases.
    - focus: Name the files for the proto change, the catalog stock data and its reading, and the frontend templates and cart handler.
-5. [ ] **test_architect (tests)** — The acceptance criteria list edge cases (each badge, missing stock, refused add) that should map 1:1 to tests in both repos.
+5. [x] **test_architect (tests)** — The acceptance criteria list edge cases (each badge, missing stock, refused add) that should map 1:1 to tests in both repos.
    - focus: Map each badge case, the disabled button, the refused add and the missing stock value to a frontend test, and stock reading and returning to a catalog test.
-6. [ ] **merge_pack (pack)** _(auto)_ — Loop feature_with_architecture: Deterministic merged_plan.md from ordered specs and story summaries.
-7. [ ] **critic (consistency_check)** — The requirements, HLD, breakdown and stories span two repos and a shared contract, so they must agree.
+6. [x] **merge_pack (pack)** _(auto)_ — Loop feature_with_architecture: Deterministic merged_plan.md from ordered specs and story summaries.
+7. [x] **critic (consistency_check)** — The requirements, HLD, breakdown and stories span two repos and a shared contract, so they must agree.
    - focus: Check that the stock field name and type, the thresholds (0 and 1-5) and the backward-compatibility behavior match across all documents.
 8. [ ] **architect_gate (review)** _(auto)_ — Human approval of specs and this plan before Dev.
 9. [ ] **dev** _(auto)_ — Loop delivery.
