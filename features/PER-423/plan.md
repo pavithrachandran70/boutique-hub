@@ -25,7 +25,7 @@ Promo codes at checkout change the order request and result contract across ui, 
 6. [x] **merge_pack (pack)** _(auto)_ — Loop feature_with_architecture: Deterministic merged_plan.md from ordered specs and story summaries.
 7. [x] **critic (consistency_check)** — The requirements, HLD, breakdown, stories and tests span three repos and must agree on the contract changes, so they need a cross-check.
    - focus: Check that the request, result and email field names and the discount rules match across the HLD, stories and tests. Check that the discount never touches shipping or gift wrapping and that backward compatibility for orders without a code is covered in every service.
-8. [ ] **architect_gate (review)** _(auto)_ — Human approval of specs and this plan before Dev.
+8. [x] **architect_gate (review)** _(auto)_ — Human approval of specs and this plan before Dev.
 9. [ ] **dev** _(auto)_ — Loop delivery.
 10. [ ] **pre_pr_qa** _(auto)_ — Loop delivery.
 11. [ ] **open_pr** _(auto)_ — Loop delivery.

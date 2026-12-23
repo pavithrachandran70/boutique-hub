@@ -1,7 +1,7 @@
 ---
 schema_version: 1
 key: PER-423
-status: in_development
+status: developed
 current_node: dev
 track: standard
 involved_repos:
@@ -11,7 +11,7 @@ involved_repos:
 depends_on: []
 owner: pavc
 lease_until: '2026-12-25T03:31:40.791736+00:00'
-revision: 46
+revision: 47
 hub_sha: null
 ticket_hash: 146d2a6588ea8182
 jira_hash: 146d2a6588ea8182
@@ -35,7 +35,7 @@ pr_ids:
   hub_plan: '8'
   hub_arch: '10'
   hub: '10'
-waiting_for: null
+waiting_for: human_pr
 pending_merge_gate: null
 tokens_in: 495919
 tokens_out: 144129
@@ -160,6 +160,9 @@ history:
 - node: dev
   note: done 03-ui
   at: '2026-12-23T03:58:34.894300+00:00'
+- node: dev
+  note: 'human_mode: code ready, PR deferred'
+  at: '2026-12-23T03:58:39.984563+00:00'
 ---
 
 # Feature state
