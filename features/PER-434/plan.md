@@ -25,7 +25,7 @@ A cross-repo change (catalog and ui) that adds a stock field to the Product gRPC
 6. [x] **merge_pack (pack)** _(auto)_ — Loop feature_with_architecture: Deterministic merged_plan.md from ordered specs and story summaries.
 7. [x] **critic (consistency_check)** — The requirements, HLD, breakdown and stories span two repos and a shared contract, so they must agree.
    - focus: Check that the stock field name and type, the thresholds (0 and 1-5) and the backward-compatibility behavior match across all documents.
-8. [ ] **architect_gate (review)** _(auto)_ — Human approval of specs and this plan before Dev.
+8. [x] **architect_gate (review)** _(auto)_ — Human approval of specs and this plan before Dev.
 9. [ ] **dev** _(auto)_ — Loop delivery.
 10. [ ] **pre_pr_qa** _(auto)_ — Loop delivery.
 11. [ ] **open_pr** _(auto)_ — Loop delivery.
