@@ -1,20 +1,20 @@
 ---
 schema_version: 1
 key: PER-422
-status: waiting_architect_review
-current_node: architect_gate
+status: in_development
+current_node: dev
 track: standard
 involved_repos:
 - ui
 depends_on: []
 owner: pavc
-lease_until: '2026-12-25T03:04:02.317054+00:00'
-revision: 16
+lease_until: '2026-12-25T03:13:21.707074+00:00'
+revision: 28
 hub_sha: null
 ticket_hash: 75fb4ee704bcd263
 jira_hash: 75fb4ee704bcd263
-tpm_approved: false
-specs_locked: false
+tpm_approved: true
+specs_locked: true
 skills_lock:
   bmad: 1cbcfa272fe65787c06a1fa164a901f46117cca7
 stories:
@@ -28,16 +28,16 @@ pr_ids:
   hub_plan: '7'
   hub_arch: '9'
   hub: '9'
-waiting_for: architect_review
+waiting_for: null
 pending_merge_gate: null
 tokens_in: 41628
 tokens_out: 36636
 cost_anthropic_usd: 0.984956
-cursor_tokens_in: 0
-cursor_tokens_out: 0
-cursor_cache_read_tokens: 0
+cursor_tokens_in: 101324
+cursor_tokens_out: 18353
+cursor_cache_read_tokens: 1721344
 cursor_cache_write_tokens: 0
-cost_cursor_usd: 0.0
+cost_cursor_usd: 1.173438
 history:
 - node: triage
   note: repo graph picked ui
@@ -77,6 +77,25 @@ history:
 - node: architect_gate
   note: awaiting human hub PR approval
   at: '2026-12-23T03:08:22.048379+00:00'
+- node: architect_gate
+  note: approved via hub PR (reconcile)
+  at: '2026-12-23T03:13:21.686490+00:00'
+- node: architect_gate
+  note: "forge unlocked architect_review \u2192 resume"
+  at: '2026-12-23T03:13:21.707103+00:00'
+- node: dev
+  note: no breakdown.md (inline story); no sub-issues to create
+  at: '2026-12-23T03:13:43.385949+00:00'
+- node: dev
+  note: starting
+  at: '2026-12-23T03:13:43.386042+00:00'
+- node: dev
+  note: 'not checked before PR, commands empty in project.yaml: repos.ui.commands.test,
+    repos.ui.commands.lint'
+  at: '2026-12-23T03:13:43.386062+00:00'
+- node: dev
+  note: done 01-ui
+  at: '2026-12-23T03:22:55.738341+00:00'
 ---
 
 # Feature state

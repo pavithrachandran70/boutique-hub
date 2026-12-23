@@ -1,0 +1,26 @@
+I'll start by reading the story, code context, and the relevant project files so I can implement only what PER-422 story 01-ui asks for.
+The BMAD skill needs setup scripts this task forbids, so I’ll implement the story directly from the repo sources and the file plan.
+I have the handler, cookie, and template patterns. Next I’ll add the recently viewed cookie logic and wire it into the home and product pages.
+Tests passed. Next I’ll inspect gofmt output, run vet, and check whether the running storefront can be used to verify the new home-page row.
+`go vet` only reports existing protobuf mutex warnings. I’ll start this worktree’s frontend on a spare port and curl the recently viewed flow against the running catalog.
+PER-422 story 01-ui is implemented in the `ui` repo. Opening a product page stores the view in the `shop_recently_viewed` cookie, and the home page shows a Recently viewed row of up to 4 products, most recent first.
+
+**Files changed**
+- `recently_viewed.go` (new) — cookie encode/decode, list updates, 30-day expiry, and home-page product loading
+- `handlers.go` — `productHandler` records the view; `homeHandler` loads the row
+- `templates/home.html` — row above the product grid, omitted when the list is empty
+- `static/styles/styles.css` — sideways scroll on narrow screens, 4-across layout from 992px
+- `handlers_test.go` — the 5 story tests, tagged with AC ids
+
+No routes, protos, or other services were changed.
+
+**Tests**
+`go test ./...` passed, including:
+- `TestRecordRecentlyViewedAddsProduct` (AC-1, AC-9)
+- `TestRecentlyViewedOrderAndLimit` (AC-2, AC-6, AC-9)
+- `TestRecentlyViewedDuplicateMovesToFront` (AC-3, AC-9)
+- `TestHomeHandlerNoRecentlyViewedRow` (AC-5, AC-9)
+- `TestHomeHandlerSkipsMissingRecentlyViewedProduct` (AC-7, AC-9)
+
+**Live check**
+Against the running catalog, product views wrote the cookie, the home row showed picture/name/price/link, EUR prices converted, a missing catalog id was skipped, and 5 views kept the 4 most recent. Browser layout for AC-8 was checked from the CSS and HTML only; no browser tools were available in this session.The filesystem search for a local Go binary finished: Go was not installed on the host PATH. Tests were run with the `golang:1.27.1` Docker image instead, and they passed. The PER-422 recently viewed work is already complete.
