@@ -1,0 +1,29 @@
+## Checks
+
+- **Field contract across all documents.** `PlaceOrderRequest.promo_code = 8` and `OrderResult.promo_code = 7`, `discount = 8`, `promo_code_not_recognized = 9` appear identically in the HLD, breakdown, T1–T3 and stories 01–03.
+- **Email proto gap.** The email copy of `OrderResult` lacks `gift_wrap_fee = 6` today. Story 02 and T2 both add field 6 and keep the promo fields at 7–9.
+- **Checkout discount base.** `orderPrep` has no subtotal, and `prepOrderItems` returns a USD subtotal used only for the shipping quote. The story correctly builds `itemsSubtotal` in `PlaceOrder` from `MultiplySlow(*it.Cost, quantity)`, in the shopper's currency, summing units rather than distinct lines.
+- **Shipping and gift wrap stay undiscounted.**
+  - The discount is subtracted from `total` after the gift-wrap block, so only the item part shrinks.
+  - `quoteShipping` is untouched and still gets the USD subtotal.
+- **`computeDiscount` examples run through the code.** 19.99 at 10% gives 200 cents (2.00), 0.05 at 10% gives 1 cent (0.01), and 50 EUR at 25% gives 12.50. All match the table and the test rows.
+- **Overflow bound.** T1's "3.7e8 units" is the 25% bound; the story's 9.2e7 is the 100% bound. This is a cosmetic mismatch.
+- **Callers of `PlaceOrder`.** Existing tests use `placeOrderRequest` with no code and take the empty-code path. `ui` is the only production caller. No signature changes.
+- **`main()` edit.** The local `codes` variable shadows the imported `codes` package only inside the `if` block. It compiles.
+- **Checkout test walk-through.**
+  - The helpers record `Amount`, `Order` and `Subtotal`, and the story plans those fake changes.
+  - `GiftWrapFee` is always non-nil in the code, so the test dereference is safe.
+  - Expected values are derived from the result, so they do not depend on fixture prices.
+  - The fixture field names (`fx.svc`, `fx.payment` and so on) are unverified, and the story says to verify them.
+- **Email template whitespace.** With `{%- if %}…{%- endif %}`, the no-discount output is `</table>\n  </body>`, which matches test 4. Using `HasField('discount')` avoids the truthy-empty-message trap.
+- **Email test assertions.** The shipping section regex matches the existing `5. 00 USD` quirk, and the `<h3>Shipping</h3>` and `<h3>Items</h3>` splits exist in the template.
+- **UI handler and template.**
+  - Total Paid subtracts only the discount, and `money.Sum` is used with its error, so nothing panics after the order is placed.
+  - A nil `*pb.Money` is falsy in `{{ if .discount }}`.
+  - `renderViewCart(t, usd(10,0), 1)` matches its outline signature.
+- **UI test unknowns.**
+  - Whether the existing total includes the gift-wrap fee is not visible, and the story says to verify.
+  - The `"Total Paid"` and `"Shipping"` first-occurrence labels are unverified in `order.html`.
+  - Stub wiring depends on `placeOrderHandler` calling only the checkout, currency and recommendation connections. This is a verify item.
+- **Test counts.** The breakdown and stories agree: 9 in checkout, 6 in email, 7 in ui. Every service covers valid, lower-case, unknown, none and shipping-never-discounted.
+- **Backward compatibility.** Each service has a case: checkout's no-code test, email tests 4 and 6, and ui test 4.
