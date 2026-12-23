@@ -1,0 +1,1 @@
+{"story": "01-catalog", "repo": "catalog", "attempt": 1, "ok": true, "at": "2026-12-23T09:01:30+00:00", "checks": [{"name": "lint", "cmd": "", "exit": null, "summary": "no command set"}, {"name": "test", "cmd": "", "exit": null, "summary": "no command set"}]}

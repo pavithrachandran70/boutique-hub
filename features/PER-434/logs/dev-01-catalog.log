@@ -1,0 +1,20 @@
+I'll start by reading the story, repo code context, and the Medusa skills that apply to this catalog work.
+This is a Go catalog service, so I’ll follow the story file plan directly. Next I’ll read the proto, generated code, catalog data, tests, and the files the story says to verify.
+The filesystem search is still running. I’ll keep implementing the story and look for Go and protoc in more specific places.
+Go and protoc aren’t on PATH, so I’ll install matching versions locally, then regenerate the protobuf code before editing `products.json`.
+Generated code now includes `Stock *int32` and `GetStock()`. Next I’ll seed `products.json` and add the two tests.
+The catalog now stores a stock count on each product and returns it on `Product`. `go test ./...` passed, including the two new stock tests.
+
+**Contract.** `Product` in `protos/demo.proto` gained `optional int32 stock = 7`. Generated Go now has `Stock *int32` and `GetStock()`. `GetStock()` returns 0 when the field is unset; presence is `p.Stock != nil`. RPCs are unchanged.
+
+**Seed data.** Every product in `products.json` has a `stock` value: Mug `3`, Salt & Pepper Shakers `0`, and the other seven products `20`.
+
+**Tests.** `TestSeededStockIsRead` covers AC-1 and the reading half of AC-8. `TestStockIsReturnedInResponses` covers AC-2 and the returning half of AC-8, including stock `0` staying set on the wire.
+
+Verified with no edits: `parseCatalog`, `ListProducts`, `GetProduct`, and `SearchProducts` already pass loaded products through; `loadCatalogFromLocalFile` fills `Stock` from JSON after regeneration; AlloyDB still leaves `Stock` unset; the Dockerfile still copies `products.json`.
+
+**Files changed**
+- `protos/demo.proto`
+- `genproto/demo.pb.go`
+- `products.json`
+- `product_catalog_test.go`The earlier filesystem search for Go and protoc was stopped after it hung. That did not affect the catalog work: story 01-catalog is implemented, and `go test ./...` passed.

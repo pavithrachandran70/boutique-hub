@@ -1,8 +1,8 @@
 ---
 schema_version: 1
 key: PER-434
-status: waiting_architect_review
-current_node: architect_gate
+status: in_development
+current_node: dev
 track: standard
 involved_repos:
 - catalog
@@ -12,19 +12,21 @@ context_repos:
 - checkout
 depends_on: []
 owner: pavc
-lease_until: '2026-12-25T08:36:38.402181+00:00'
-revision: 25
+lease_until: '2026-12-25T08:51:48.769287+00:00'
+revision: 33
 hub_sha: null
 ticket_hash: 4be6253f5c9bcc8b
 jira_hash: 4be6253f5c9bcc8b
-tpm_approved: false
-specs_locked: false
+tpm_approved: true
+specs_locked: true
 skills_lock:
   bmad: 1cbcfa272fe65787c06a1fa164a901f46117cca7
 stories:
 - 01-catalog
 - 02-ui
-child_ticket_keys: []
+child_ticket_keys:
+- PER-436
+- PER-437
 critic_iterations: 1
 dev_retries: 0
 pr_revision_rounds: 0
@@ -33,16 +35,16 @@ pr_ids:
   hub_plan: '19'
   hub_arch: '26'
   hub: '26'
-waiting_for: architect_review
+waiting_for: null
 pending_merge_gate: null
 tokens_in: 240065
 tokens_out: 78636
 cost_anthropic_usd: 3.966662
-cursor_tokens_in: 0
-cursor_tokens_out: 0
-cursor_cache_read_tokens: 0
+cursor_tokens_in: 81407
+cursor_tokens_out: 10724
+cursor_cache_read_tokens: 1289216
 cursor_cache_write_tokens: 0
-cost_cursor_usd: 0.0
+cost_cursor_usd: 0.871766
 history:
 - node: triage
   note: 'repo graph picked catalog, ui; read for context: recommendation-service,
@@ -102,6 +104,25 @@ history:
 - node: architect_gate
   note: awaiting human hub PR approval
   at: '2026-12-23T08:48:46.269195+00:00'
+- node: architect_gate
+  note: approved via hub PR (reconcile)
+  at: '2026-12-23T08:51:48.740645+00:00'
+- node: architect_gate
+  note: "forge unlocked architect_review \u2192 resume"
+  at: '2026-12-23T08:51:48.769339+00:00'
+- node: dev
+  note: 'sub-issues created from the approved breakdown: PER-436, PER-437'
+  at: '2026-12-23T08:52:35.361839+00:00'
+- node: dev
+  note: starting
+  at: '2026-12-23T08:52:35.362013+00:00'
+- node: dev
+  note: 'not checked before PR, commands empty in project.yaml: repos.catalog.commands.test,
+    repos.catalog.commands.lint, repos.ui.commands.test, repos.ui.commands.lint'
+  at: '2026-12-23T08:52:35.362056+00:00'
+- node: dev
+  note: done 01-catalog
+  at: '2026-12-23T09:01:31.097905+00:00'
 ---
 
 # Feature state
