@@ -1,0 +1,155 @@
+{
+  "schema_version": 1,
+  "key": "PER-433",
+  "source": "llm",
+  "summary": "A frontend-only sort control on the home page of the ui repo, one story that needs a file-by-file design and changes no interface other code relies on, so story_with_design fits.",
+  "track_hint": "standard",
+  "loop": "story_with_design",
+  "delivery": "delivery",
+  "pr_fix": [
+    "pr_fix_minor",
+    "pr_fix_moderate"
+  ],
+  "loops": [
+    "story_with_design",
+    "delivery",
+    "pr_fix_minor",
+    "pr_fix_moderate"
+  ],
+  "steps": [
+    {
+      "node": "analyst",
+      "activity": "inline_story",
+      "why": "Turns the ticket into one implementable story with acceptance criteria and tech notes.",
+      "instructions": "Keep the scope inside the ui repo. Treat catalog as read-only context: it already returns every product with its USD price. Keep the acceptance criteria on the four sort orders, USD-based price sorting regardless of the selected currency, stable ordering for ties, the Featured fallback for an unknown or missing value, keyboard access with a visible label, and mobile and desktop layout. Do not add routes, proto changes or changes to other services.",
+      "auto": false,
+      "status": "pending",
+      "rerun": false
+    },
+    {
+      "node": "designer",
+      "activity": "lld",
+      "why": "The ticket asks for a file-by-file design because the work spans reading the sort value, sorting, rendering the control and keeping the choice across reloads.",
+      "instructions": "Name the exact ui files and functions that change: where the sort value is read from the URL, where products are sorted, which template or partial renders the control, and how the selected option is preserved. Specify that price sorting uses the USD price before currency conversion and that the sort is stable so ties keep catalog order. Include the fallback to Featured for unknown or missing values.",
+      "auto": false,
+      "status": "pending",
+      "rerun": false
+    },
+    {
+      "node": "test_architect",
+      "activity": "tests",
+      "why": "The acceptance criteria list specific cases that should map to tests.",
+      "instructions": "Map tests to each of the four orders, ties keeping catalog order, an unknown sort value, a missing sort value (the default), and price ordering that stays the same across selected currencies.",
+      "auto": false,
+      "status": "pending",
+      "rerun": false
+    },
+    {
+      "node": "architect_gate",
+      "activity": "review",
+      "why": "Human approval of specs and this plan before Dev.",
+      "instructions": "",
+      "auto": true,
+      "status": "pending",
+      "rerun": false
+    },
+    {
+      "node": "dev",
+      "activity": null,
+      "why": "Loop delivery.",
+      "instructions": "",
+      "auto": true,
+      "status": "pending",
+      "rerun": false
+    },
+    {
+      "node": "pre_pr_qa",
+      "activity": null,
+      "why": "Loop delivery.",
+      "instructions": "",
+      "auto": true,
+      "status": "pending",
+      "rerun": false
+    },
+    {
+      "node": "open_pr",
+      "activity": null,
+      "why": "Loop delivery.",
+      "instructions": "",
+      "auto": true,
+      "status": "pending",
+      "rerun": false
+    },
+    {
+      "node": "pr_review",
+      "activity": null,
+      "why": "Loop delivery.",
+      "instructions": "",
+      "auto": true,
+      "status": "pending",
+      "rerun": false
+    },
+    {
+      "node": "merge",
+      "activity": null,
+      "why": "Loop delivery.",
+      "instructions": "",
+      "auto": true,
+      "status": "pending",
+      "rerun": false
+    }
+  ],
+  "skipped": [
+    {
+      "node": "tpm_gate",
+      "why": "The ticket states the scope and acceptance criteria clearly, so no product-scope sign-off is needed."
+    },
+    {
+      "node": "architect",
+      "why": "No new component, API, schema or cross-repo contract is involved, so no HLD is needed."
+    },
+    {
+      "node": "scrum_master",
+      "why": "It is a single story in a single repo, so there is nothing to split."
+    },
+    {
+      "node": "critic",
+      "why": "Only one spec document is produced, so there is nothing to cross-check."
+    }
+  ],
+  "suggested_roles": [],
+  "suggested_loops": [],
+  "checks": [
+    {
+      "line": "N1",
+      "applies": false,
+      "why": "The sort value is an optional query parameter on the existing home page route, read only by the frontend. The ticket adds no route and changes no proto, API, schema, queue, database or config of any service.",
+      "feedback_id": ""
+    },
+    {
+      "line": "N2",
+      "applies": false,
+      "why": "The ticket itself asks for a file-by-file design, and story_with_design supplies that through the designer step. No other loop is needed.",
+      "feedback_id": ""
+    },
+    {
+      "line": "N3",
+      "applies": false,
+      "why": "The work is one story in the ui repo that a single developer can pick up. The ticket describes no pieces that would be picked up separately.",
+      "feedback_id": ""
+    }
+  ],
+  "notes": [],
+  "created_at": "2026-12-23T08:33:41.738994+00:00",
+  "version": 1,
+  "trigger": "ticket",
+  "gate": null,
+  "feedback": [],
+  "feedback_errors": [],
+  "seen_feedback_ids": [],
+  "change_summary": "",
+  "changes": null,
+  "addressed": [],
+  "unresolved_questions": [],
+  "requires_review": true
+}

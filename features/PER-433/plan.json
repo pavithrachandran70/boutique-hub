@@ -1,0 +1,164 @@
+{
+  "schema_version": 1,
+  "key": "PER-433",
+  "source": "llm",
+  "summary": "A frontend-only change to the home page: a sort control, sorting, and a sort choice kept in the URL. It stays in one existing component with no contract changes, so story_with_design fits.",
+  "track_hint": "standard",
+  "loop": "story_with_design",
+  "delivery": "delivery",
+  "pr_fix": [
+    "pr_fix_minor",
+    "pr_fix_moderate"
+  ],
+  "loops": [
+    "story_with_design",
+    "delivery",
+    "pr_fix_minor",
+    "pr_fix_moderate"
+  ],
+  "steps": [
+    {
+      "node": "analyst",
+      "activity": "inline_story",
+      "why": "Turns the ticket into one implementable story with acceptance criteria and tech notes.",
+      "instructions": "Keep all nine acceptance criteria. Make explicit that price sorting uses the USD price, ties keep catalog order, and an unknown or missing sort value falls back to Featured with no error.",
+      "auto": false,
+      "status": "done",
+      "rerun": false
+    },
+    {
+      "node": "designer",
+      "activity": "lld",
+      "why": "The work spans reading the sort value, sorting, rendering the control and keeping the choice in the URL, so the developer needs a file-by-file plan.",
+      "instructions": "Cover where the sort value is read, where sorting happens, the template for the labelled and keyboard-accessible control, and the mobile and desktop styling. Keep the design to the ui repo, with no new routes and no proto changes.",
+      "auto": false,
+      "status": "done",
+      "rerun": false
+    },
+    {
+      "node": "test_architect",
+      "activity": "tests",
+      "why": "The acceptance criteria name specific cases (four orders, ties, unknown value, default) that should map 1:1 to tests.",
+      "instructions": "Map a test case to each of the four orders, ties keeping catalog order, an unknown sort value, and the default.",
+      "auto": false,
+      "status": "done",
+      "rerun": false
+    },
+    {
+      "node": "architect_gate",
+      "activity": "review",
+      "why": "Human approval of specs and this plan before Dev.",
+      "instructions": "",
+      "auto": true,
+      "status": "pending",
+      "rerun": true
+    },
+    {
+      "node": "dev",
+      "activity": null,
+      "why": "Loop delivery.",
+      "instructions": "",
+      "auto": true,
+      "status": "pending",
+      "rerun": false
+    },
+    {
+      "node": "pre_pr_qa",
+      "activity": null,
+      "why": "Loop delivery.",
+      "instructions": "",
+      "auto": true,
+      "status": "pending",
+      "rerun": false
+    },
+    {
+      "node": "open_pr",
+      "activity": null,
+      "why": "Loop delivery.",
+      "instructions": "",
+      "auto": true,
+      "status": "pending",
+      "rerun": false
+    },
+    {
+      "node": "pr_review",
+      "activity": null,
+      "why": "Loop delivery.",
+      "instructions": "",
+      "auto": true,
+      "status": "pending",
+      "rerun": false
+    },
+    {
+      "node": "merge",
+      "activity": null,
+      "why": "Loop delivery.",
+      "instructions": "",
+      "auto": true,
+      "status": "pending",
+      "rerun": false
+    }
+  ],
+  "skipped": [
+    {
+      "node": "tpm_gate",
+      "why": "The ticket states the scope and acceptance criteria clearly, so no product-scope sign-off is needed."
+    },
+    {
+      "node": "architect",
+      "why": "No new component, API, schema or cross-repo contract is involved, so no HLD is needed."
+    },
+    {
+      "node": "scrum_master",
+      "why": "It is a single story in a single repo, so there is nothing to split."
+    },
+    {
+      "node": "critic",
+      "why": "Only one spec document is produced, so there is nothing to cross-check."
+    }
+  ],
+  "suggested_roles": [],
+  "suggested_loops": [],
+  "checks": [
+    {
+      "line": "N1",
+      "applies": false,
+      "why": "The sort choice is state on the existing home page route inside the ui repo. The ticket adds no endpoint, proto, schema, stored field or service config, and the catalog already returns the prices.",
+      "feedback_id": ""
+    },
+    {
+      "line": "N2",
+      "applies": false,
+      "why": "The ticket does need a file-by-file design, and the designer step in this loop provides it.",
+      "feedback_id": ""
+    },
+    {
+      "line": "N3",
+      "applies": false,
+      "why": "This is one story's worth of work in one repo, with no parts a developer would pick up separately.",
+      "feedback_id": ""
+    }
+  ],
+  "notes": [],
+  "created_at": "2026-12-23T08:37:25.188926+00:00",
+  "version": 2,
+  "trigger": "review",
+  "gate": "plan_review",
+  "feedback": [],
+  "feedback_errors": [
+    "could not fetch review comments from hub PR 18: gh api --paginate repos/pavithrachandran70/boutique-hub/issues/18/comments failed: error connecting to api.github.com\ncheck your internet connection or https://githubstatus.com\n"
+  ],
+  "seen_feedback_ids": [],
+  "change_summary": "No change to the plan. The only review feedback is missing because the PR comments could not be fetched, and nothing in the ticket calls for a different plan. All steps are still pending, so nothing needs a rerun.",
+  "changes": {
+    "added": [],
+    "removed": [],
+    "rerun": [],
+    "kept": []
+  },
+  "addressed": [],
+  "unresolved_questions": [
+    "The review comments on hub PR 18 could not be retrieved (connection error to api.github.com). What changes did the reviewer ask for? Please retry the fetch or paste the comments so the plan can be revised."
+  ],
+  "requires_review": true
+}
