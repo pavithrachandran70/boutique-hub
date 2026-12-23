@@ -19,3 +19,5 @@
 {"v": 1, "at": "2026-12-23T08:40:27.067971+00:00", "event": "wait", "run_id": null, "pid": 368352, "node": "architect_gate", "waiting_for": "architect_review", "status": "waiting_architect_review"}
 {"v": 1, "at": "2026-12-23T09:00:57.794441+00:00", "event": "cursor_run", "run_id": null, "pid": 404801, "node": "dev", "story": "01-ui", "repo": "ui", "attempt": 1, "fix_round": false, "ok": true, "status": "ok", "ms": 988489, "model": "Grok 4.7 256K High", "tokens_in": 75733, "tokens_out": 18178, "cache_read": 1340928, "cache_creation": 0, "usd": 0.930998}
 {"v": 1, "at": "2026-12-23T09:00:57.883288+00:00", "event": "verify", "run_id": null, "pid": 404801, "node": "dev", "story": "01-ui", "repo": "ui", "attempt": 1, "ok": true, "changed": true}
+{"v": 1, "at": "2026-12-23T09:01:08.369502+00:00", "event": "node_end", "run_id": null, "pid": 404801, "node": "dev", "ms": 1001092, "status": "developed", "waiting_for": "human_pr"}
+{"v": 1, "at": "2026-12-23T09:01:08.385640+00:00", "event": "wait", "run_id": null, "pid": 404801, "node": "dev", "waiting_for": "human_pr", "status": "developed"}

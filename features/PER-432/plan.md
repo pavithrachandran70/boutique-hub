@@ -29,7 +29,7 @@ check your internet connection or https://githubstatus.com
 
 1. [x] **analyst (inline_story)** — The ticket names the file, the expression and the acceptance criteria, so one inline story is enough for Dev to code from.
    - focus: Write one story for the Shipping row in templates/cart.html: show "Free" when shipping cost units and nanos are both 0, otherwise render the amount as today. Keep .shipping_message and the cart total unchanged, and make no handler, proto or other-service changes.
-2. [ ] **architect_gate (review)** _(auto)_ _(rerun)_ — Human approval of specs and this plan before Dev.
+2. [x] **architect_gate (review)** _(auto)_ — Human approval of specs and this plan before Dev.
 3. [ ] **dev** _(auto)_ — Loop delivery.
 4. [ ] **pre_pr_qa** _(auto)_ — Loop delivery.
 5. [ ] **open_pr** _(auto)_ — Loop delivery.
