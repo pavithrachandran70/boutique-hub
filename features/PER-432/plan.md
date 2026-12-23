@@ -1,6 +1,6 @@
-# Plan — PER-432 (v2)
+# Plan — PER-432 (v3)
 
-- made from: ticket
+- made from: review feedback (plan_review)
 - source: LLM planner
 - needs plan review: yes
 - track hint: quick
@@ -8,13 +8,28 @@
 - delivery: delivery
 - PR fixes run automatically: pr_fix_minor, pr_fix_moderate (other PR comments go to a person)
 
-A one-template display tweak in the ui repo that shows "Free" for a zero shipping cost, so it fits quick_fix.
+A display-only template tweak in one existing component, where the ticket names the file and expression to change, so quick_fix fits.
+
+## What changed
+
+No changes to the plan. The review feedback is empty and the review comments could not be fetched, so there is nothing to act on. The loop, steps and delivery stay as in v2.
+
+
+## Unresolved feedback (needs a person)
+
+- The review comments on hub PR 17 could not be retrieved (connection error to api.github.com), so the reviewer's requested changes are unknown. Please retry or restate the feedback so the plan can be revised.
+
+## Feedback that could not be retrieved
+
+- could not fetch review comments from hub PR 17: gh api --paginate repos/pavithrachandran70/boutique-hub/issues/17/comments failed: error connecting to api.github.com
+check your internet connection or https://githubstatus.com
+
 
 ## Steps
 
-1. [ ] **analyst (inline_story)** — The ticket names the file, the expression and the acceptance criteria, so one inline story is enough for Dev to code from.
-   - focus: Write one inline story limited to the Shipping row in templates/cart.html. Show "Free" when both units and nanos of shipping_cost are 0, and keep the existing amount display otherwise. State that .shipping_message, the cart total, all handlers, protos and other services stay unchanged.
-2. [ ] **architect_gate (review)** _(auto)_ — Human approval of specs and this plan before Dev.
+1. [ ] **analyst (inline_story)** _(rerun)_ — The ticket names the file, the expression and the acceptance criteria, so one inline story is enough for Dev to code from.
+   - focus: Write one story for the Shipping row in templates/cart.html: show "Free" when shipping cost units and nanos are both 0, otherwise render the amount as today. Keep .shipping_message and the cart total unchanged, and make no handler, proto or other-service changes.
+2. [ ] **architect_gate (review)** _(auto)_ _(rerun)_ — Human approval of specs and this plan before Dev.
 3. [ ] **dev** _(auto)_ — Loop delivery.
 4. [ ] **pre_pr_qa** _(auto)_ — Loop delivery.
 5. [ ] **open_pr** _(auto)_ — Loop delivery.
