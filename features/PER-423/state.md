@@ -1,8 +1,8 @@
 ---
 schema_version: 1
 key: PER-423
-status: waiting_architect_review
-current_node: architect_gate
+status: in_development
+current_node: dev
 track: standard
 involved_repos:
 - email
@@ -10,20 +10,23 @@ involved_repos:
 - ui
 depends_on: []
 owner: pavc
-lease_until: '2026-12-25T03:04:12.213913+00:00'
-revision: 25
+lease_until: '2026-12-25T03:31:40.791736+00:00'
+revision: 44
 hub_sha: null
 ticket_hash: 146d2a6588ea8182
 jira_hash: 146d2a6588ea8182
-tpm_approved: false
-specs_locked: false
+tpm_approved: true
+specs_locked: true
 skills_lock:
   bmad: 1cbcfa272fe65787c06a1fa164a901f46117cca7
 stories:
 - 01-checkout
 - 02-email
 - 03-ui
-child_ticket_keys: []
+child_ticket_keys:
+- PER-424
+- PER-425
+- PER-426
 critic_iterations: 1
 dev_retries: 0
 pr_revision_rounds: 0
@@ -32,16 +35,16 @@ pr_ids:
   hub_plan: '8'
   hub_arch: '10'
   hub: '10'
-waiting_for: architect_review
+waiting_for: null
 pending_merge_gate: null
 tokens_in: 495919
 tokens_out: 144129
 cost_anthropic_usd: 5.547871
-cursor_tokens_in: 0
-cursor_tokens_out: 0
-cursor_cache_read_tokens: 0
+cursor_tokens_in: 137098
+cursor_tokens_out: 16527
+cursor_cache_read_tokens: 1211008
 cursor_cache_write_tokens: 0
-cost_cursor_usd: 0.0
+cost_cursor_usd: 0.978862
 history:
 - node: triage
   note: repo graph picked email, checkout, ui
@@ -108,6 +111,49 @@ history:
 - node: architect_gate
   note: awaiting human hub PR approval
   at: '2026-12-23T03:22:57.715090+00:00'
+- node: architect_gate
+  note: approved via hub PR (reconcile)
+  at: '2026-12-23T03:31:40.713756+00:00'
+- node: architect_gate
+  note: "forge unlocked architect_review \u2192 resume"
+  at: '2026-12-23T03:31:40.791798+00:00'
+- node: architect_gate
+  note: 'repo graph: ship: fetch failed, using the last fetched main: fatal: unable
+    to access ''https://github.com/akshatajadhav2712/boutique-shippingservice/'':
+    Could not resolve host: github.com'
+  at: '2026-12-23T03:32:15.985027+00:00'
+- node: architect_gate
+  note: 'repo graph: payment: fetch failed, using the last fetched main: fatal: unable
+    to access ''https://github.com/akshatajadhav2712/boutique-paymentservice/'': Could
+    not resolve host: github.com'
+  at: '2026-12-23T03:32:15.985575+00:00'
+- node: architect_gate
+  note: 'repo graph: checkout: fetch failed, using the last fetched main: fatal: unable
+    to access ''https://github.com/akshatajadhav2712/boutique-checkoutservice/'':
+    Could not resolve host: github.com'
+  at: '2026-12-23T03:32:15.985675+00:00'
+- node: architect_gate
+  note: 'repo graph: ui: fetch failed, using the last fetched main: fatal: unable
+    to access ''https://github.com/akshatajadhav2712/boutique-frontend/'': Could not
+    resolve host: github.com'
+  at: '2026-12-23T03:32:15.986268+00:00'
+- node: dev
+  note: 'failed: ConnectError: [Errno -3] Temporary failure in name resolution'
+  at: '2026-12-23T03:32:21.264979+00:00'
+- node: dev
+  note: 'sub-issues created from the approved breakdown: PER-424, PER-425, PER-426'
+  at: '2026-12-23T03:34:30.563372+00:00'
+- node: dev
+  note: starting
+  at: '2026-12-23T03:34:30.564419+00:00'
+- node: dev
+  note: 'not checked before PR, commands empty in project.yaml: repos.email.commands.test,
+    repos.email.commands.lint, repos.checkout.commands.test, repos.checkout.commands.lint,
+    repos.ui.commands.test, repos.ui.commands.lint'
+  at: '2026-12-23T03:34:30.564709+00:00'
+- node: dev
+  note: done 01-checkout
+  at: '2026-12-23T03:40:29.898309+00:00'
 ---
 
 # Feature state

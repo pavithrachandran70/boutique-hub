@@ -1,0 +1,22 @@
+I'll start by reading the story, code context, and relevant Medusa skills so I can implement only what PER-423 story 01-checkout asks for.
+This is a Go checkout service, so I’ll skip BMAD setup and inspect the current proto, service, and tests before applying the story’s promo-code changes.
+Go and the protobuf compilers are missing from PATH, so I’ll locate the installed binaries and then start the proto and service changes.
+Next I’ll update the test fixtures and add the nine promo tests, then regenerate the protobuf files.
+The leftover toolchain matches the required generator versions, so I’ll regenerate the protobuf files with those binaries.
+Checkout now accepts a promo code, discounts only the item subtotal, charges the reduced total, and returns the discount on `OrderResult`. `go test ./...` passed.
+
+**Behavior**
+- `PlaceOrderRequest.promo_code` is optional. `WELCOME10` (10%) and `HOLIDAY25` (25%) are the defaults; `PROMO_CODES` can override them.
+- Codes are trimmed and matched case-insensitively. A blank code is treated as no code. An unknown code still places the order and sets `promo_code_not_recognized`.
+- The discount is a percentage of the item subtotal in the shopper’s currency. Shipping and gift wrap stay at full price, and payment is charged the discounted total.
+
+**Files changed**
+- `protos/demo.proto` — added `promo_code` on the request; `promo_code`, `discount`, and `promo_code_not_recognized` on `OrderResult`
+- `genproto/demo.pb.go` — regenerated (`demo_grpc.pb.go` unchanged)
+- `promo.go` — new: code list, `PROMO_CODES` parsing, lookup, and discount math
+- `main.go` — load codes at startup; apply the discount in `PlaceOrder`
+- `main_test.go` — fixture recording plus the nine promo tests, tagged with AC-2 through AC-10
+
+`genproto.sh` still points at `../../protos` (the monorepo layout). This checkout keeps protos in `./protos`, so generation used the same `protoc` flags against that local path, with the pinned generator versions.Checkout promo-code support for PER-423 is in place, and `go test ./...` passed.
+
+The earlier filesystem search for Go/protoc was stopped after the tools were found another way. Tests then ran successfully in Docker: checkout and money packages both passed.
