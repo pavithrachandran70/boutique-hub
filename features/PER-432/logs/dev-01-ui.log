@@ -1,0 +1,25 @@
+I'll start by reading the story, code context, and the storefront skill so the implementation stays scoped to PER-432.
+The story is a cart-template change only. Next I’ll inspect `cart.html`, `renderMoney`, and any existing render tests so the condition matches the money fields.
+Existing cart tests already render the page and currently expect `$0.00`. I’ll confirm money field names and how a missing `shipping_cost` behaves, then change only the Shipping row.
+The cart tests already render this page, and two of them still expect `$0.00`. I’ll update the Shipping row, then adjust those tests so they match the new display.
+The cart Shipping row now shows **Free** when shipping is zero, and still shows the formatted amount when shipping is above zero.
+
+`templates/cart.html` compares both `.shipping_cost.Units` and `.shipping_cost.Nanos` to 0. A cost such as $0.50 (units 0, nanos above 0) still renders as money. If `shipping_cost` is missing, the row still goes through `renderMoney`, same as before. The `.shipping_message` block and the cart total expression are unchanged. Handlers, protos, and other services were not modified.
+
+`handlers_test.go` was updated because the existing cart-page tests expected `$0.00`, and this repo already has a cart render setup. New tests are named for the ACs they prove:
+
+- **AC-1** `TestAC1ZeroShippingShowsFree`
+- **AC-2** `TestAC2PaidShippingShowsAmount` (includes the $0.50 case)
+- **AC-3** `TestAC3ShippingMessageUnchanged`
+- **AC-4** `TestAC4CartTotalUnchanged`
+- **AC-5** is the production diff: only the Shipping row in `templates/cart.html`
+
+`go test ./...` passed. Browser tools were not available, so the cart page was verified through the existing handler render tests rather than a live browser.
+
+**Files changed**
+- `templates/cart.html`
+- `handlers_test.go`PER-432 is in place: the cart Shipping row shows **Free** when shipping is zero, and the formatted amount otherwise.
+
+`go test ./...` passed after the last test-helper fix. `go vet` still reports the repo’s existing protobuf mutex-copy warnings; those were already present before this change.
+
+**Files changed:** `templates/cart.html`, `handlers_test.go`
