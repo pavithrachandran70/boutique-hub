@@ -33,7 +33,7 @@ check your internet connection or https://githubstatus.com
    - focus: Cover where the sort value is read, where sorting happens, the template for the labelled and keyboard-accessible control, and the mobile and desktop styling. Keep the design to the ui repo, with no new routes and no proto changes.
 3. [x] **test_architect (tests)** — The acceptance criteria name specific cases (four orders, ties, unknown value, default) that should map 1:1 to tests.
    - focus: Map a test case to each of the four orders, ties keeping catalog order, an unknown sort value, and the default.
-4. [ ] **architect_gate (review)** _(auto)_ _(rerun)_ — Human approval of specs and this plan before Dev.
+4. [x] **architect_gate (review)** _(auto)_ — Human approval of specs and this plan before Dev.
 5. [ ] **dev** _(auto)_ — Loop delivery.
 6. [ ] **pre_pr_qa** _(auto)_ — Loop delivery.
 7. [ ] **open_pr** _(auto)_ — Loop delivery.
