@@ -27,11 +27,11 @@ check your internet connection or https://githubstatus.com
 
 ## Steps
 
-1. [ ] **analyst (inline_story)** _(rerun)_ — Turns the ticket into one implementable story with acceptance criteria and tech notes.
+1. [x] **analyst (inline_story)** — Turns the ticket into one implementable story with acceptance criteria and tech notes.
    - focus: Keep all nine acceptance criteria. Make explicit that price sorting uses the USD price, ties keep catalog order, and an unknown or missing sort value falls back to Featured with no error.
-2. [ ] **designer (lld)** _(rerun)_ — The work spans reading the sort value, sorting, rendering the control and keeping the choice in the URL, so the developer needs a file-by-file plan.
+2. [x] **designer (lld)** — The work spans reading the sort value, sorting, rendering the control and keeping the choice in the URL, so the developer needs a file-by-file plan.
    - focus: Cover where the sort value is read, where sorting happens, the template for the labelled and keyboard-accessible control, and the mobile and desktop styling. Keep the design to the ui repo, with no new routes and no proto changes.
-3. [ ] **test_architect (tests)** _(rerun)_ — The acceptance criteria name specific cases (four orders, ties, unknown value, default) that should map 1:1 to tests.
+3. [x] **test_architect (tests)** — The acceptance criteria name specific cases (four orders, ties, unknown value, default) that should map 1:1 to tests.
    - focus: Map a test case to each of the four orders, ties keeping catalog order, an unknown sort value, and the default.
 4. [ ] **architect_gate (review)** _(auto)_ _(rerun)_ — Human approval of specs and this plan before Dev.
 5. [ ] **dev** _(auto)_ — Loop delivery.
