@@ -1,0 +1,20 @@
+I'll start by reading the story, code context, and project skills so the UI work stays scoped to PER-429 story 02-ui.
+The story is detailed enough to implement directly. Next I’ll inspect the existing handlers, proto, templates, and tests so the wishlist changes match the current frontend.
+Existing cart stubs already embed `UnimplementedCartServiceServer` by value, so regenerating the proto should keep current tests compiling. Next I’ll install the matching Go and protobuf tools, then apply the story changes.
+Generated names match the story. I’ll add the wishlist RPC wrappers, handlers, templates, and tests next.
+Story 02-ui is implemented. Shoppers can save products with a heart, see the wishlist count in the header, and manage saved items on a Wishlist page. `go test ./...` passed.
+
+The frontend now calls `AddToWishlist`, `RemoveFromWishlist`, and `GetWishlist` on the existing cart-service connection. Hearts on product cards and the product page add or remove a product, the header always shows a Wishlist link and shows the count when the wishlist can be read, and the Wishlist page lists saved products newest first with Move to cart and Remove. If the cart service is down, the product page still loads with empty hearts, and the Wishlist page shows an error instead of a 500.
+
+`go test ./...` covered heart state, the header count, the Wishlist page, Move to cart, the full-wishlist notice, missing catalog products, frontend restart, and cart-service outages. Browser verification was not possible here: there are no browser tools in this session, and the storefront needs the other Boutique services to run.
+
+**Files changed**
+- `protos/demo.proto` — wishlist RPCs and messages, matching cart-service
+- `genproto/demo.pb.go`, `genproto/demo_grpc.pb.go` — regenerated (`genproto.sh` points at `../../protos`, so generation used `--proto_path=protos`)
+- `rpc.go` — `getWishlist`, `addToWishlist`, `removeFromWishlist`
+- `handlers.go` — wishlist helpers, handlers, and page data; product page no longer 500s when `getCart` fails
+- `main.go` — `/wishlist`, `/wishlist/add`, `/wishlist/remove`, `/wishlist/move`
+- `validator/validator.go`, `validator/validator_test.go` — `WishlistPayload` (copied `required` tag; the 101-character case was adjusted because there is no max length)
+- `templates/header.html`, `templates/product_card.html`, `templates/product.html`, `templates/wishlist.html`
+- `static/styles/wishlist.css`
+- `wishlist_test.go`The leftover search for Go and protoc was stopped after those tools were found another way. Story 02-ui is already implemented, and `go test ./...` passed.
