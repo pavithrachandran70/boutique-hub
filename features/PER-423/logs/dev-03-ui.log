@@ -1,0 +1,30 @@
+I'll start by reading the story, code context, and the storefront skill so the UI work matches both the acceptance criteria and the repo.
+The story is a Go checkout UI change, so I’ll inspect the existing handlers, templates, proto, and tests before editing.
+`protoc` and `go` aren’t on PATH, so I’ll locate the installed toolchain before regenerating protobufs.
+I’ll update the proto, generate the Go stubs with the pinned compiler versions, and apply the checkout form and confirmation-page changes.
+The hyphenated test card fails the existing `credit_card` validator, so I’ll switch the tests to the cart form’s valid number and rerun.
+Story 03-ui is implemented. The checkout form now has an optional promo code field, the UI sends that code to checkout unchanged, and the confirmation page shows the discount or the unrecognized-code message from checkout.
+
+**What changed**
+- Checkout form: optional **Promo code** field; empty submit is allowed (AC-1, AC-5).
+- `PlaceOrderRequest.promo_code` is forwarded as typed, including lower-case (AC-5).
+- Confirmation page: `Discount (<CODE>)` with the returned amount, Total Paid minus that discount, and **Promo code not recognized** when a code was entered but not applied (AC-6, AC-7). No code, or an older checkout result, still renders as before (AC-10).
+- A currency mismatch logs an error and shows the order without the discount row.
+
+`templates/order.html` has no Shipping row, so the shipping-never-discounted test checks Total Paid: `$105.00` without a code and `$95.00` after a `$10.00` item discount.
+
+**Tests:** `go test ./...` passed.
+
+**Files changed**
+- `protos/demo.proto`
+- `genproto/demo.pb.go`
+- `handlers.go`
+- `handlers_test.go`
+- `templates/cart.html`
+- `templates/order.html`
+- `validator/validator.go`
+- `validator/validator_test.go`
+
+Browser verification was not possible here: no browser tools were available, and the frontend on port 8080 is the previously built container, not this worktree.Story 03-ui is done. Checkout now has an optional promo code field, the UI sends the code to checkout unchanged, and the confirmation page shows the discount or “Promo code not recognized.”
+
+The first test run failed because the sample card number included hyphens. After switching to the cart form’s valid number, `go test ./...` passed.
