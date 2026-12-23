@@ -1,0 +1,22 @@
+## Checks
+
+- **Field name and type.** `optional int32 stock = 7` is the same in the HLD, breakdown, T1, T2 and both stories. It is `Stock *int32` in Go, and presence is tested with `p.Stock != nil`, not `GetStock()`.
+- **Thresholds.** Every document agrees: nil → no badge and add allowed, 0 or below → "Sold out" and blocked, 1–5 → "Only N left", above 5 → no badge. The `stockInfoFor` code reproduces this table, including the boundaries 1, 5 and 6.
+- **Backward compatibility.** The HLD, T1, T2 and both stories agree. The field is additive. `recommendation-service` and `checkout` keep their own generated protos. A new ui with an old catalog sees nil, so no badge and adding is allowed. AlloyDB leaves `Stock` nil, which gives the same behavior.
+- **Seed data.** The `products.json` table has 9 products with the right ids: Mug `6E92ZMYYFZ` = 3, Salt & Pepper `LS4PSXUNUM` = 0, the other 7 = 20. All documents agree. The ordering note (regenerate before editing the JSON, because `jsonpb` rejects unknown keys) is consistent.
+- **Counts.** The breakdown plans 2 catalog and 5 ui checks. Story 1 has 2 tests and Story 2 has 5, covering AC-3 to AC-8. Every AC from the ticket is delivered by a story.
+- **Catalog tests against real code.**
+  - `loadCatalogFromLocalFile(&pc.catalog)` then `GetProduct` works: `parseCatalog` does not reload when products exist.
+  - An empty `SearchProducts` query matches all products, since `strings.Contains(x, "")` is true.
+  - The 0 round trip through `proto.Marshal` keeps presence.
+- **UI call sites.**
+  - `homeHandler` has the positional literal `productView{p, price}`, which would stop compiling with a third field; the story replaces it with a keyed literal.
+  - `searchHandler` already uses a keyed literal.
+  - `renderProductPage` and `addToCartHandler` are placed correctly: the guard sits after the `getProduct` error check and before `insertCart`.
+- **UI test walk-through.**
+  - The `frontendServer` conn field names match `rpc.go`.
+  - The stubs cover every RPC that `homeHandler`, `productHandler`, `renderProductPage` and `addToCartHandler` call: currencies, cart, wishlist, recommendations, ads and catalog.
+  - The refusal path re-renders the page via `renderProductPage`, so the body contains the message and `AddItem` is never called.
+  - The nil-stock add returns 302 with `Location` equal to `baseUrl+"/cart"`.
+  - Test imports and helper names look consistent. The reliance on `homeRequest`, `wlRequest` and `wlProductRequest` setting the logger and session in the context is flagged "verify" in the story.
+- **AC-4 on the card.** The card has no "Add to cart" control. The story states this as a clarification, and the page button is disabled. This is not a blocker.
