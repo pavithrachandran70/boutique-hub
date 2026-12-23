@@ -1,4 +1,4 @@
-# Plan — PER-432 (v1)
+# Plan — PER-432 (v2)
 
 - made from: ticket
 - source: LLM planner
@@ -8,12 +8,12 @@
 - delivery: delivery
 - PR fixes run automatically: pr_fix_minor, pr_fix_moderate (other PR comments go to a person)
 
-A one-repo template tweak that shows "Free" instead of $0.00 for zero shipping in the cart, so quick_fix fits.
+A one-template display tweak in the ui repo that shows "Free" for a zero shipping cost, so it fits quick_fix.
 
 ## Steps
 
-1. [ ] **analyst (inline_story)** — Turns the ticket into one inline story that Dev can code from directly.
-   - focus: Keep the story to the Shipping row in templates/cart.html. Show "Free" when shipping cost units and nanos are both 0, and render the amount as today otherwise. Keep .shipping_message and the cart total unchanged, and make no handler, proto or other service changes.
+1. [ ] **analyst (inline_story)** — The ticket names the file, the expression and the acceptance criteria, so one inline story is enough for Dev to code from.
+   - focus: Write one inline story limited to the Shipping row in templates/cart.html. Show "Free" when both units and nanos of shipping_cost are 0, and keep the existing amount display otherwise. State that .shipping_message, the cart total, all handlers, protos and other services stay unchanged.
 2. [ ] **architect_gate (review)** _(auto)_ — Human approval of specs and this plan before Dev.
 3. [ ] **dev** _(auto)_ — Loop delivery.
 4. [ ] **pre_pr_qa** _(auto)_ — Loop delivery.
@@ -23,9 +23,9 @@ A one-repo template tweak that shows "Free" instead of $0.00 for zero shipping i
 
 ## Skipped roles
 
-- **tpm_gate** — Not part of the quick_fix loop, and the scope and acceptance criteria are already stated clearly.
-- **critic** — There is only one short story, so there are no documents to cross-check.
-- **architect** — No interface, schema or config changes; this is a template-only display change.
-- **scrum_master** — The work is a single story and does not need a breakdown.
-- **designer** — The ticket names the file and the line to change, so no file plan is needed.
-- **test_architect** — Not part of the quick_fix loop, and the acceptance criteria are simple enough to be tested as written.
+- **tpm_gate** — Scope and acceptance criteria are stated clearly in the ticket, so no product sign-off is needed.
+- **architect** — No interface, schema, config or cross-component design changes; this is a display-only template change.
+- **scrum_master** — The work is a single story in a single repo, so there is nothing to split.
+- **designer** — The ticket names the file and the exact expression to change, so no file-by-file plan is needed.
+- **test_architect** — The acceptance criteria are simple and already map directly to cases; there are no edge cases to pin down beyond them.
+- **critic** — There is only one spec document, so there is nothing to cross-check.
