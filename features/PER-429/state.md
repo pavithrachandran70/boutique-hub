@@ -1,8 +1,8 @@
 ---
 schema_version: 1
 key: PER-429
-status: waiting_architect_review
-current_node: architect_gate
+status: in_development
+current_node: dev
 track: standard
 involved_repos:
 - cart-service
@@ -12,19 +12,21 @@ context_repos:
 - checkout
 depends_on: []
 owner: pavc
-lease_until: '2026-12-25T06:08:38.808733+00:00'
-revision: 25
+lease_until: '2026-12-25T06:30:47.795175+00:00'
+revision: 34
 hub_sha: null
 ticket_hash: 890f5c6cf1da6ab7
 jira_hash: 890f5c6cf1da6ab7
-tpm_approved: false
-specs_locked: false
+tpm_approved: true
+specs_locked: true
 skills_lock:
   bmad: 1cbcfa272fe65787c06a1fa164a901f46117cca7
 stories:
 - 01-cart-service
 - 02-ui
-child_ticket_keys: []
+child_ticket_keys:
+- PER-430
+- PER-431
 critic_iterations: 2
 dev_retries: 0
 pr_revision_rounds: 0
@@ -33,16 +35,16 @@ pr_ids:
   hub_plan: '14'
   hub_arch: '16'
   hub: '16'
-waiting_for: architect_review
+waiting_for: null
 pending_merge_gate: null
 tokens_in: 566219
 tokens_out: 191119
 cost_anthropic_usd: 7.51019
-cursor_tokens_in: 0
-cursor_tokens_out: 0
-cursor_cache_read_tokens: 0
+cursor_tokens_in: 60255
+cursor_tokens_out: 14921
+cursor_cache_read_tokens: 763136
 cursor_cache_write_tokens: 0
-cost_cursor_usd: 0.0
+cost_cursor_usd: 0.591604
 history:
 - node: triage
   note: 'repo graph picked cart-service, ui; read for context: catalog, checkout'
@@ -171,6 +173,25 @@ history:
 - node: architect_gate
   note: awaiting human hub PR approval
   at: '2026-12-23T06:29:20.092867+00:00'
+- node: architect_gate
+  note: approved via hub PR (reconcile)
+  at: '2026-12-23T06:30:47.703673+00:00'
+- node: architect_gate
+  note: "forge unlocked architect_review \u2192 resume"
+  at: '2026-12-23T06:30:47.795246+00:00'
+- node: dev
+  note: 'sub-issues created from the approved breakdown: PER-430, PER-431'
+  at: '2026-12-23T06:31:21.038590+00:00'
+- node: dev
+  note: starting
+  at: '2026-12-23T06:31:21.038702+00:00'
+- node: dev
+  note: 'not checked before PR, commands empty in project.yaml: repos.cart-service.commands.test,
+    repos.cart-service.commands.lint, repos.ui.commands.test, repos.ui.commands.lint'
+  at: '2026-12-23T06:31:21.038733+00:00'
+- node: dev
+  note: done 01-cart-service
+  at: '2026-12-23T06:35:21.058211+00:00'
 ---
 
 # Feature state

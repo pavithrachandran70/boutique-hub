@@ -1,0 +1,26 @@
+I'll start by reading the story, code context, and the repo layout so I can implement only what PER-429 story 01 asks for.
+The story is self-contained, so I’ll skip BMAD setup and inspect the existing cart-service files before writing the wishlist changes.
+Redis is already running locally. Next I’ll confirm `StackExchange.Redis` resolves, then implement the story files.
+The .NET SDK isn’t on `PATH`. I’ll keep implementing the story files and locate a usable SDK so the tests can still run.
+I’ll install a user-local .NET 10 SDK so the project can restore, build, and run tests against local Redis.
+Story 01-cart-service is implemented: the cart service now stores a per-session wishlist in Redis and exposes it through three new, backward-compatible `CartService` RPCs.
+
+**Contract and storage.** `Cart.proto` adds `AddToWishlist`, `RemoveFromWishlist`, and `GetWishlist`, plus `WishlistAddStatus` and the related messages. Existing RPCs, messages, and field numbers are unchanged. Wishlists live in Redis sorted sets keyed `wishlist:<user_id>`, separate from cart keys. Adds are atomic in Lua: already present, then the 50-item cap, then save as newest. List order is newest first. `EmptyCart` still only clears the cart.
+
+**Service wiring.** `CartService` takes `IWishlistStore` and validates empty `user_id` / `product_id` before calling the store. Redis deployments use `RedisWishlistStore`. Spanner, AlloyDB, and the in-memory fallback use `UnavailableWishlistStore`, which returns `UNIMPLEMENTED` for wishlist RPCs while cart methods keep working.
+
+**Tests.** `StackExchange.Redis` 2.7.27 is already a transitive dependency, so the project files were left unchanged. Generated C# enum names are `Unspecified`, `Added`, `AlreadyPresent`, and `Full`.
+
+- `dotnet test tests/cartservice.tests.csproj`: 8 passed, 9 skipped (Redis wishlist tests skipped without `WISHLIST_TEST_REDIS_ADDR`; existing `AddItem_ConcurrentAdds_RespectLimit` still skipped)
+- `WISHLIST_TEST_REDIS_ADDR=localhost:6379 dotnet test tests/cartservice.tests.csproj`: 16 passed, 1 skipped (the same existing skip)
+
+**Files changed**
+- `src/protos/Cart.proto`
+- `src/cartstore/IWishlistStore.cs` (new)
+- `src/cartstore/RedisWishlistStore.cs` (new)
+- `src/cartstore/UnavailableWishlistStore.cs` (new)
+- `src/services/CartService.cs`
+- `src/Startup.cs`
+- `tests/WishlistTests.cs` (new)The earlier search for the .NET SDK finished. `dotnet` was not on `PATH`, so a user-local .NET 10 SDK was installed and used to build and run the wishlist tests.
+
+Those tests already passed: 8 passed and 9 skipped without Redis, and 16 passed and 1 skipped with `WISHLIST_TEST_REDIS_ADDR=localhost:6379`.
