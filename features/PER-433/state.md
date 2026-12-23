@@ -1,8 +1,8 @@
 ---
 schema_version: 1
 key: PER-433
-status: waiting_architect_review
-current_node: architect_gate
+status: in_development
+current_node: dev
 track: standard
 involved_repos:
 - ui
@@ -10,13 +10,13 @@ context_repos:
 - catalog
 depends_on: []
 owner: pavc
-lease_until: '2026-12-25T08:39:32.630306+00:00'
-revision: 27
+lease_until: '2026-12-25T08:51:36.375593+00:00'
+revision: 35
 hub_sha: null
 ticket_hash: 834c94c4de068f66
 jira_hash: 834c94c4de068f66
-tpm_approved: false
-specs_locked: false
+tpm_approved: true
+specs_locked: true
 skills_lock:
   bmad: 1cbcfa272fe65787c06a1fa164a901f46117cca7
 stories:
@@ -31,16 +31,16 @@ pr_ids:
   hub_plan: '22'
   hub_arch: '25'
   hub: '25'
-waiting_for: architect_review
+waiting_for: null
 pending_merge_gate: null
 tokens_in: 46727
 tokens_out: 43585
 cost_anthropic_usd: 1.057168
-cursor_tokens_in: 0
-cursor_tokens_out: 0
-cursor_cache_read_tokens: 0
+cursor_tokens_in: 163889
+cursor_tokens_out: 12104
+cursor_cache_read_tokens: 1041024
 cursor_cache_write_tokens: 0
-cost_cursor_usd: 0.0
+cost_cursor_usd: 0.920914
 history:
 - node: intake
   note: 'stopped: repo graph: Neo4j is not reachable at (NEO4J_URI not set): Set NEO4J_URI
@@ -97,6 +97,25 @@ history:
 - node: architect_gate
   note: awaiting human hub PR approval
   at: '2026-12-23T08:48:07.772390+00:00'
+- node: architect_gate
+  note: approved via hub PR (reconcile)
+  at: '2026-12-23T08:51:36.345638+00:00'
+- node: architect_gate
+  note: "forge unlocked architect_review \u2192 resume"
+  at: '2026-12-23T08:51:36.375645+00:00'
+- node: dev
+  note: no breakdown.md (inline story); no sub-issues to create
+  at: '2026-12-23T08:52:17.833412+00:00'
+- node: dev
+  note: starting
+  at: '2026-12-23T08:52:17.833575+00:00'
+- node: dev
+  note: 'not checked before PR, commands empty in project.yaml: repos.ui.commands.test,
+    repos.ui.commands.lint'
+  at: '2026-12-23T08:52:17.833603+00:00'
+- node: dev
+  note: done 01-ui
+  at: '2026-12-23T09:00:59.962149+00:00'
 ---
 
 # Feature state

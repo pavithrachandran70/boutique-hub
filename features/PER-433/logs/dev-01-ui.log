@@ -1,0 +1,15 @@
+I'll start by reading the story, code context, and project skills so the implementation stays scoped to 01-ui.
+The story is a Go storefront change. I’ll inspect the four files it names and confirm how the home page currently renders products.
+The header builds the home link from `baseUrl`, and the tests expect the story’s markup. I’ll add the sort helpers, control, styles, and tests next.
+Go is not on PATH, so I’ll run the repo tests in the project’s Go Docker image.
+The home page now has a **Sort by** control with Featured, Price: low to high, Price: high to low, and Name: A to Z. The choice is stored in the `sort` query value, price order uses the USD catalog price, and unknown or missing values fall back to Featured.
+
+`go test ./...` passed (frontend, money, and validator). The live page was not opened in a browser because this storefront needs catalog, currency, and cart services; markup and order are covered by the handler tests, and the mobile/desktop layout is in the CSS.
+
+Files changed:
+- `handlers.go` — sort keys, `normalizeSort`, `moneyLess`, `sortProducts`, and home-handler wiring (AC-1, AC-3, AC-4, AC-5)
+- `templates/home.html` — GET form with a visible “Sort by” label, four options, Apply button, and category hidden field (AC-1, AC-2, AC-6)
+- `static/styles/styles.css` — desktop row, 992px mobile wrap, visible focus, drop-down border (AC-6, AC-7)
+- `handlers_test.go` — nine tests for the four orders, ties, unknown/default sort, currency-independent price order, and control markup (AC-1 through AC-6, AC-8)
+
+No routes, protos, or other services changed (AC-9).The Go lookup finished: there is no `go` binary on this machine. Tests were run in the `golang:1.27.0-alpine` Docker image instead, and `go test ./...` passed.
