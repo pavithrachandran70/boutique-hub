@@ -40,3 +40,12 @@
 {"v": 1, "at": "2026-12-23T06:40:35.391784+00:00", "event": "verify", "run_id": null, "pid": 3692911, "node": "dev", "story": "02-ui", "repo": "ui", "attempt": 1, "ok": true, "changed": true}
 {"v": 1, "at": "2026-12-23T06:40:40.115538+00:00", "event": "node_end", "run_id": null, "pid": 3692911, "node": "dev", "ms": 564765, "status": "developed", "waiting_for": "human_pr"}
 {"v": 1, "at": "2026-12-23T06:40:40.117337+00:00", "event": "wait", "run_id": null, "pid": 3692911, "node": "dev", "waiting_for": "human_pr", "status": "developed"}
+{"v": 1, "at": "2026-12-23T06:49:25.801098+00:00", "event": "node_start", "run_id": null, "pid": 3870312, "node": "pre_pr_qa", "rerun": false, "status": "developed"}
+{"v": 1, "at": "2026-12-23T06:49:25.802425+00:00", "event": "node_end", "run_id": null, "pid": 3870312, "node": "pre_pr_qa", "ms": 1, "status": "qa"}
+{"v": 1, "at": "2026-12-23T06:49:25.817930+00:00", "event": "node_start", "run_id": null, "pid": 3870312, "node": "open_pr", "rerun": false, "status": "qa"}
+{"v": 1, "at": "2026-12-23T06:49:42.772526+00:00", "event": "node_end", "run_id": null, "pid": 3870312, "node": "open_pr", "ms": 16954, "status": "pr_open"}
+{"v": 1, "at": "2026-12-23T06:49:42.787444+00:00", "event": "node_start", "run_id": null, "pid": 3870312, "node": "pr_review", "rerun": false, "status": "pr_open"}
+{"v": 1, "at": "2026-12-23T06:50:09.561853+00:00", "event": "llm_call", "run_id": null, "pid": 3870312, "node": "reviewer", "model": "claude-sonnet-5-5", "tokens_in": 80121, "tokens_out": 1160, "cache_read": 0, "cache_creation": 2387, "usd": 0.266714, "ms": 15335, "ok": true, "dry_run": false}
+{"v": 1, "at": "2026-12-23T06:50:22.372612+00:00", "event": "llm_call", "run_id": null, "pid": 3870312, "node": "reviewer", "model": "claude-sonnet-5-5", "tokens_in": 103374, "tokens_out": 528, "cache_read": 2387, "cache_creation": 0, "usd": 0.318758, "ms": 6957, "ok": true, "dry_run": false}
+{"v": 1, "at": "2026-12-23T06:50:26.070000+00:00", "event": "node_end", "run_id": null, "pid": 3870312, "node": "pr_review", "ms": 43282, "status": "pr_reviewed", "waiting_for": "feature_pr_human"}
+{"v": 1, "at": "2026-12-23T06:50:26.070364+00:00", "event": "wait", "run_id": null, "pid": 3870312, "node": "pr_review", "waiting_for": "feature_pr_human", "status": "pr_reviewed"}

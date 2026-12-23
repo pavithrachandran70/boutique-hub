@@ -1,8 +1,8 @@
 ---
 schema_version: 1
 key: PER-429
-status: developed
-current_node: dev
+status: pr_reviewed
+current_node: pr_review
 track: standard
 involved_repos:
 - cart-service
@@ -13,7 +13,7 @@ context_repos:
 depends_on: []
 owner: pavc
 lease_until: '2026-12-25T06:30:47.795175+00:00'
-revision: 36
+revision: 43
 hub_sha: null
 ticket_hash: 890f5c6cf1da6ab7
 jira_hash: 890f5c6cf1da6ab7
@@ -35,11 +35,13 @@ pr_ids:
   hub_plan: '14'
   hub_arch: '16'
   hub: '16'
-waiting_for: human_pr
+  cart-service: '2'
+  ui: '11'
+waiting_for: feature_pr_human
 pending_merge_gate: null
-tokens_in: 566219
-tokens_out: 191119
-cost_anthropic_usd: 7.51019
+tokens_in: 749714
+tokens_out: 192807
+cost_anthropic_usd: 8.095662
 cursor_tokens_in: 181482
 cursor_tokens_out: 44888
 cursor_cache_read_tokens: 2798208
@@ -198,6 +200,37 @@ history:
 - node: dev
   note: 'human_mode: code ready, PR deferred'
   at: '2026-12-23T06:40:40.111530+00:00'
+- node: dev
+  note: 'human_mode: resume opens PR'
+  at: '2026-12-23T06:49:25.788271+00:00'
+- node: pre_pr_qa
+  note: report written
+  at: '2026-12-23T06:49:25.802028+00:00'
+- node: open_pr
+  note: push cart-service ok
+  at: '2026-12-23T06:49:41.727697+00:00'
+- node: open_pr
+  note: push ui ok
+  at: '2026-12-23T06:49:42.772157+00:00'
+- node: open_pr
+  note: PRs opened cart-service:2, ui:11
+  at: '2026-12-23T06:49:42.772188+00:00'
+- node: pr_review
+  note: 'cross-repo check cart-service: 4 contract(s) used by checkout outside this
+    feature'
+  at: '2026-12-23T06:49:49.569848+00:00'
+- node: pr_review
+  note: diff loaded cart-service chars=673685
+  at: '2026-12-23T06:49:52.964653+00:00'
+- node: pr_review
+  note: 'cross-repo check ui: no contract used by other repos is touched'
+  at: '2026-12-23T06:50:14.169372+00:00'
+- node: pr_review
+  note: diff loaded ui chars=182289
+  at: '2026-12-23T06:50:15.407209+00:00'
+- node: pr_review
+  note: awaiting feature_pr_human
+  at: '2026-12-23T06:50:26.069440+00:00'
 ---
 
 # Feature state
