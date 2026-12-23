@@ -12,12 +12,12 @@ Research-only ticket that compares three ways to store and own product reviews a
 
 ## Steps
 
-1. [ ] **analyst (inline_story)** — Turns the ticket's question and acceptance criteria into one story that states what the HLD must answer.
+1. [x] **analyst (inline_story)** — Turns the ticket's question and acceptance criteria into one story that states what the HLD must answer.
    - focus: State the question (where reviews live and which service owns them) and the three options. Turn each acceptance-criteria bullet into a checkable item for the HLD. Say explicitly that no code changes in any repo. Keep the follow-up build work out of scope except as proposed ticket titles.
-2. [ ] **architect (hld)** — Writes the findings: how a product page gets its data today, the three-option comparison, the recommendation and the follow-up tickets.
+2. [x] **architect (hld)** — Writes the findings: how a product page gets its data today, the three-option comparison, the recommendation and the follow-up tickets.
    - focus: Read cart-service, catalog, recommendation-service and ui for context only. Describe how a product page gets its data today and name the services the frontend calls. Compare the three options on: services and protos that change, new infrastructure, what the product page does when the review store is down, how a shopper is identified (session ID only, no accounts) with spam and repeat-review limits, how the average rating is computed and kept current, and S/M/L effort. End with one recommendation and its reasons, the open questions a person must answer before building, and follow-up ticket titles with one line each.
-3. [ ] **merge_pack (pack)** _(auto)_ — Loop spike: Deterministic merged_plan.md from ordered specs and story summaries.
-4. [ ] **critic (consistency_check)** — The ticket has a long list of acceptance criteria, and the story and HLD must agree on them. The critic checks that the HLD covers every criterion.
+3. [x] **merge_pack (pack)** _(auto)_ — Loop spike: Deterministic merged_plan.md from ordered specs and story summaries.
+4. [x] **critic (consistency_check)** — The ticket has a long list of acceptance criteria, and the story and HLD must agree on them. The critic checks that the HLD covers every criterion.
    - focus: Check that the HLD covers every acceptance-criteria bullet, that the comparison treats all three options on every dimension, and that the recommendation follows from the comparison. Flag any proposed code change.
 5. [ ] **architect_gate (review)** _(auto)_ — Human approval of specs and this plan before Dev.
 

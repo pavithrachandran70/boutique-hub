@@ -1,0 +1,101 @@
+{
+  "schema_version": 1,
+  "key": "PER-435",
+  "source": "llm",
+  "summary": "Research-only ticket that compares three ways to store and own product reviews and ends in a recommendation, so the spike loop fits: the story states the question, the HLD records the findings, and the ticket ends at the gate.",
+  "track_hint": "complex",
+  "loop": "spike",
+  "delivery": null,
+  "pr_fix": [],
+  "loops": [
+    "spike"
+  ],
+  "steps": [
+    {
+      "node": "analyst",
+      "activity": "inline_story",
+      "why": "Turns the ticket's question and acceptance criteria into one story that states what the HLD must answer.",
+      "instructions": "State the question (where reviews live and which service owns them) and the three options. Turn each acceptance-criteria bullet into a checkable item for the HLD. Say explicitly that no code changes in any repo. Keep the follow-up build work out of scope except as proposed ticket titles.",
+      "auto": false,
+      "status": "done",
+      "rerun": false
+    },
+    {
+      "node": "architect",
+      "activity": "hld",
+      "why": "Writes the findings: how a product page gets its data today, the three-option comparison, the recommendation and the follow-up tickets.",
+      "instructions": "Read cart-service, catalog, recommendation-service and ui for context only. Describe how a product page gets its data today and name the services the frontend calls. Compare the three options on: services and protos that change, new infrastructure, what the product page does when the review store is down, how a shopper is identified (session ID only, no accounts) with spam and repeat-review limits, how the average rating is computed and kept current, and S/M/L effort. End with one recommendation and its reasons, the open questions a person must answer before building, and follow-up ticket titles with one line each.",
+      "auto": false,
+      "status": "done",
+      "rerun": false
+    },
+    {
+      "node": "merge_pack",
+      "activity": "pack",
+      "why": "Loop spike: Deterministic merged_plan.md from ordered specs and story summaries.",
+      "instructions": "",
+      "auto": true,
+      "status": "done",
+      "rerun": false
+    },
+    {
+      "node": "critic",
+      "activity": "consistency_check",
+      "why": "The ticket has a long list of acceptance criteria, and the story and HLD must agree on them. The critic checks that the HLD covers every criterion.",
+      "instructions": "Check that the HLD covers every acceptance-criteria bullet, that the comparison treats all three options on every dimension, and that the recommendation follows from the comparison. Flag any proposed code change.",
+      "auto": false,
+      "status": "done",
+      "rerun": false
+    },
+    {
+      "node": "architect_gate",
+      "activity": "review",
+      "why": "Human approval of specs and this plan before Dev.",
+      "instructions": "",
+      "auto": true,
+      "status": "pending",
+      "rerun": false
+    }
+  ],
+  "skipped": [
+    {
+      "node": "tpm_gate",
+      "why": "The loop has no product sign-off step, and the ticket's question and acceptance criteria are already clear."
+    },
+    {
+      "node": "scrum_master",
+      "why": "Nothing is built in this ticket, so there are no stories to split; the follow-up tickets are proposed inside the HLD."
+    },
+    {
+      "node": "designer",
+      "why": "No code is written, so no file-level design is needed."
+    },
+    {
+      "node": "test_architect",
+      "why": "No code ships, so there are no tests to plan."
+    }
+  ],
+  "suggested_roles": [],
+  "suggested_loops": [],
+  "checks": [
+    {
+      "line": "N1",
+      "applies": false,
+      "why": "The ticket says it is research only and ships no code, with 'No code changes in any repo' as an acceptance criterion.",
+      "feedback_id": ""
+    }
+  ],
+  "notes": [],
+  "created_at": "2026-12-23T08:34:09.233305+00:00",
+  "version": 1,
+  "trigger": "ticket",
+  "gate": null,
+  "feedback": [],
+  "feedback_errors": [],
+  "seen_feedback_ids": [],
+  "change_summary": "",
+  "changes": null,
+  "addressed": [],
+  "unresolved_questions": [],
+  "requires_review": true
+}
